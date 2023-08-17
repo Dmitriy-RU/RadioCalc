@@ -5,12 +5,11 @@ interface
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, ToolWin, ComCtrls, StdCtrls, Buttons, TeEngine, Series,
-  ExtCtrls, TeeProcs, Chart, ComObj;
+  ExtCtrls, TeeProcs, Chart, ComObj, STButton;
 
 type
 
   TfAzimuthElevationAngle = class(TForm)
-    BitBtn3: TBitBtn;
     GroupBox3: TGroupBox;
     pc: TPageControl;
     tsDegreesOnly: TTabSheet;
@@ -107,7 +106,6 @@ type
     udAzimuthMinutes: TUpDown;
     etAzimuthSeconds: TEdit;
     udAzimuthSeconds: TUpDown;
-    btnCalculate: TBitBtn;
     Memo: TMemo;
     Label1: TLabel;
     Label2: TLabel;
@@ -117,6 +115,7 @@ type
     etSatHeightDegreesMinutes: TEdit;
     UpDown3: TUpDown;
     Label6: TLabel;
+    STButton1: TSTButton;
     procedure btnCalculateClick(Sender: TObject);
     procedure rbSatLongDegreesOnlyClick(Sender: TObject);
     procedure rbElevationDegreesOnlyClick(Sender: TObject);

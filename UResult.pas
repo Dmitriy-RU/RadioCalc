@@ -13,14 +13,6 @@ type
     BitBtn1: TBitBtn;
     Button1: TButton;
     Button2: TButton;
-    MainMenu1: TMainMenu;
-    File1: TMenuItem;
-    SaveAsExel1: TMenuItem;
-    Help1: TMenuItem;
-    Done1: TMenuItem;
-    N1: TMenuItem;
-    N2: TMenuItem;
-    N3: TMenuItem;
     procedure BtSaveClick(Sender: TObject);
     procedure Button2Click(Sender: TObject);
     procedure Button1Click(Sender: TObject);
@@ -70,10 +62,15 @@ for i:=0 to stringgrid1.ColCount-1 do
   for j:=0 to stringgrid1.RowCount-1 do
     begin
     CellName:=Chr(ord('A')+i)+IntToStr(j+2);
-    if ((i>0) and (j>0)) and (j<(stringgrid1.RowCount-1)) and (i<(stringgrid1.ColCount-1)) and (stringgrid1.Cells[i,j]<>'N/A') then
-    excelSht.cells[j+2,i+1]:=StrToFloat(stringgrid1.Cells[i,j])//CellName,CellName
-    else
+    try
+        excelSht.cells[j+2,i+1]:=StrToFloat(stringgrid1.Cells[i,j])//CellName,CellName
+    except
         excelSht.cells[j+2,i+1]:=stringgrid1.Cells[i,j];//CellName,CellName
+    end;
+{    if ((i>0) and (j>0)) and (j<(stringgrid1.RowCount-1)) and (i<(stringgrid1.ColCount-1)) and (stringgrid1.Cells[i,j]<>'N/A') then
+        excelSht.cells[j+2,i+1]:=StrToFloat(stringgrid1.Cells[i,j])//CellName,CellName
+    else
+        excelSht.cells[j+2,i+1]:=StrToFloat(stringgrid1.Cells[i,j]);//CellName,CellName}
 
 
     end;
@@ -337,7 +334,7 @@ if (StringGrid1.Row<>StringGrid1.RowCount-1)and (StringGrid1.Col<>StringGrid1.Co
             Formula:='N/A';
 
   end;//7
-  //Rec. VSAT
+  //Rec. VSAT (S.1844)
   8:begin
           if (f>=0) and (f<=10.95*L2D) then
             Formula:='Gmax-25';
@@ -365,7 +362,7 @@ else
   end;
 
 end;
-  showmessage('G(f)='+Formula);
+  Application.MessageBox(PAnsiChar('G(f)='+Formula),'Расчетная формула',MB_OK);
 end//if
 end;
 

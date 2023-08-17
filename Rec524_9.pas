@@ -4,11 +4,10 @@ interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls, Buttons;
+  Dialogs, StdCtrls, Buttons, STButton;
 
 type
   TfRec524_9 = class(TForm)
-    BitBtn1: TBitBtn;
     cbRanges: TComboBox;
     ComboBox1: TComboBox;
     ComboBox2: TComboBox;
@@ -16,11 +15,11 @@ type
     ComboBox4: TComboBox;
     Label1: TLabel;
     Label2: TLabel;
-    BitBtn2: TBitBtn;
     lbConstraints: TListBox;
     Label3: TLabel;
     Label4: TLabel;
     memoAngles: TMemo;
+    STButton1: TSTButton;
     procedure cbRangesSelect(Sender: TObject);
     procedure BitBtn2Click(Sender: TObject);
   private
@@ -37,8 +36,8 @@ implementation
 {$R *.dfm}
 Uses Math, Constants;
 const
-    dBWto4KGz=' ไม (ย๒/4 สร๖)';
-    dBWto40KGz=' ไม (ย๒/40 สร๖)';
+    dBWto4KHz=' ไม (ย๒/4 สร๖)';
+    dBWto40KHz=' ไม (ย๒/40 สร๖)';
     dBW=' ไมย๒';
 
 procedure TfRec524_9.cbRangesSelect(Sender: TObject);
@@ -67,30 +66,30 @@ begin
                             lbConstraints.Items.Add(SRec524_9Unknown)
                         else
                             if StrToFloat(memoAngles.Lines[i-1])<48 then
-                                lbConstraints.Items.Add(FloatToStr(42-25*log10(StrToFloat(memoAngles.Lines[i-1])))+dBWto40KGz)
+                                lbConstraints.Items.Add(FloatToStr(RoundTo(42-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBWto40KHz)
                             else
                                 if StrToFloat(memoAngles.Lines[i-1])<=180 then
-                                    lbConstraints.Items.Add(FloatToStr(0)+dBWto40KGz)
+                                    lbConstraints.Items.Add(FloatToStr(0)+dBWto40KHz)
                                 else
                                     lbConstraints.Items.Add(SRec524_9Unknown);
                     1 : if StrToFloat(memoAngles.Lines[i-1])<2.5 then
                             lbConstraints.Items.Add(SRec524_9Unknown)
                         else
                             if StrToFloat(memoAngles.Lines[i-1])<48 then
-                                lbConstraints.Items.Add(FloatToStr(42-25*log10(StrToFloat(memoAngles.Lines[i-1])))+dBWto40KGz)
+                                lbConstraints.Items.Add(FloatToStr(RoundTo(45-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBWto40KHz)
                             else
                                 if StrToFloat(memoAngles.Lines[i-1])<=180 then
-                                    lbConstraints.Items.Add(FloatToStr(3)+dBWto40KGz)
+                                    lbConstraints.Items.Add(FloatToStr(3)+dBWto40KHz)
                                 else
                                     lbConstraints.Items.Add(SRec524_9Unknown);
                     2 : if StrToFloat(memoAngles.Lines[i-1])<2.5 then
                             lbConstraints.Items.Add(SRec524_9Unknown)
                         else
                             if StrToFloat(memoAngles.Lines[i-1])<48 then
-                                lbConstraints.Items.Add(FloatToStr(35-25*log10(StrToFloat(memoAngles.Lines[i-1])))+dBWto4KGz)
+                                lbConstraints.Items.Add(FloatToStr(RoundTo(35-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBWto4KHz)
                             else
                                 if StrToFloat(memoAngles.Lines[i-1])<=180 then
-                                    lbConstraints.Items.Add(FloatToStr(-7)+dBWto4KGz)
+                                    lbConstraints.Items.Add(FloatToStr(-7)+dBWto4KHz)
                                 else
                                     lbConstraints.Items.Add(SRec524_9Unknown);
                 end;
@@ -99,16 +98,16 @@ begin
                             lbConstraints.Items.Add(SRec524_9Unknown)
                         else
                             if StrToFloat(memoAngles.Lines[i-1])<=7 then
-                                lbConstraints.Items.Add(FloatToStr(32-25*log10(StrToFloat(memoAngles.Lines[i-1])))+dBWto4KGz)
+                                lbConstraints.Items.Add(FloatToStr(RoundTo(32-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBWto4KHz)
                             else
                                 if StrToFloat(memoAngles.Lines[i-1])<=9.2 then
-                                    lbConstraints.Items.Add(FloatToStr(11)+dBWto4KGz)
+                                    lbConstraints.Items.Add(FloatToStr(11)+dBWto4KHz)
                                 else
                                     if StrToFloat(memoAngles.Lines[i-1])<=48 then
-                                        lbConstraints.Items.Add(FloatToStr(35-25*log10(StrToFloat(memoAngles.Lines[i-1])))+dBWto4KGz)
+                                        lbConstraints.Items.Add(FloatToStr(RoundTo(35-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBWto4KHz)
                                     else
                                         if StrToFloat(memoAngles.Lines[i-1])<=180 then
-                                            lbConstraints.Items.Add(FloatToStr(-7)+dBWto4KGz)
+                                            lbConstraints.Items.Add(FloatToStr(-7)+dBWto4KHz)
                                         else
                                             lbConstraints.Items.Add(SRec524_9Unknown);
                 end;
@@ -117,13 +116,13 @@ begin
                             lbConstraints.Items.Add(SRec524_9Unknown)
                         else
                             if StrToFloat(memoAngles.Lines[i-1])<=7 then
-                                lbConstraints.Items.Add(FloatToStr(53-25*log10(StrToFloat(memoAngles.Lines[i-1])))+dBW)
+                                lbConstraints.Items.Add(FloatToStr(RoundTo(53-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBW)
                             else
                                 if StrToFloat(memoAngles.Lines[i-1])<=9.2 then
                                     lbConstraints.Items.Add(FloatToStr(32)+dBW)
                                 else
                                     if StrToFloat(memoAngles.Lines[i-1])<=48 then
-                                        lbConstraints.Items.Add(FloatToStr(56-25*log10(StrToFloat(memoAngles.Lines[i-1])))+dBW)
+                                        lbConstraints.Items.Add(FloatToStr(RoundTo(56-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBW)
                                     else
                                         if StrToFloat(memoAngles.Lines[i-1])<=180 then
                                             lbConstraints.Items.Add(FloatToStr(14)+dBW)
@@ -133,34 +132,34 @@ begin
                             lbConstraints.Items.Add(SRec524_9Unknown)
                         else
                             if StrToFloat(memoAngles.Lines[i-1])<=7 then
-                                lbConstraints.Items.Add(FloatToStr(39-25*log10(StrToFloat(memoAngles.Lines[i-1])))+dBWto40KGz)
+                                lbConstraints.Items.Add(FloatToStr(RoundTo(39-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBWto40KHz)
                             else
                                 if StrToFloat(memoAngles.Lines[i-1])<=9.2 then
-                                    lbConstraints.Items.Add(FloatToStr(18)+dBWto40KGz)
+                                    lbConstraints.Items.Add(FloatToStr(18)+dBWto40KHz)
                                 else
                                     if StrToFloat(memoAngles.Lines[i-1])<=48 then
-                                        lbConstraints.Items.Add(FloatToStr(45-25*log10(StrToFloat(memoAngles.Lines[i-1])))+dBWto40KGz)
+                                        lbConstraints.Items.Add(FloatToStr(RoundTo(42-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBWto40KHz)
                                     else
                                         if StrToFloat(memoAngles.Lines[i-1])<=180 then
-                                            lbConstraints.Items.Add(FloatToStr(0)+dBWto40KGz)
+                                            lbConstraints.Items.Add(FloatToStr(0)+dBWto40KHz)
                                         else
                                             lbConstraints.Items.Add(SRec524_9Unknown);
                 end;
             3 : case ComboBox4.ItemIndex of
-                    0 : if StrToFloat(memoAngles.Lines[i-1])<2.5 then
+                    0 : if StrToFloat(memoAngles.Lines[i-1])<2 then
                             lbConstraints.Items.Add(SRec524_9Unknown)
                         else
                             if StrToFloat(memoAngles.Lines[i-1])<=7 then
-                                lbConstraints.Items.Add(FloatToStr(19-25*log10(StrToFloat(memoAngles.Lines[i-1])))+dBWto40KGz)
+                                lbConstraints.Items.Add(FloatToStr(RoundTo(19-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBWto40KHz)
                             else
                                 if StrToFloat(memoAngles.Lines[i-1])<=9.2 then
-                                    lbConstraints.Items.Add(FloatToStr(-2)+dBWto40KGz)
+                                    lbConstraints.Items.Add(FloatToStr(-2)+dBWto40KHz)
                                 else
                                     if StrToFloat(memoAngles.Lines[i-1])<=48 then
-                                        lbConstraints.Items.Add(FloatToStr(22-25*log10(StrToFloat(memoAngles.Lines[i-1])))+dBWto40KGz)
+                                        lbConstraints.Items.Add(FloatToStr(RoundTo(22-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBWto40KHz)
                                     else
                                         if StrToFloat(memoAngles.Lines[i-1])<=180 then
-                                            lbConstraints.Items.Add(FloatToStr(-10)+dBWto40KGz)
+                                            lbConstraints.Items.Add(FloatToStr(-10)+dBWto40KHz)
                                         else
                                             lbConstraints.Items.Add(SRec524_9Unknown);
                 end;

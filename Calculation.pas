@@ -4,7 +4,7 @@ interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls, Buttons, ComCtrls, ExtCtrls, Menus;
+  Dialogs, StdCtrls, Buttons, ComCtrls, ExtCtrls, Menus, STButton;
 
 type
   TfCalculation = class(TForm)
@@ -14,12 +14,7 @@ type
     tsSpreadLoss: TTabSheet;
     tsPathLoss: TTabSheet;
     tsNoiseTemp: TTabSheet;
-    BitBtn1: TBitBtn;
     gbdbabs: TGroupBox;
-    etdBAbsAbs: TEdit;
-    etdBAbsdB: TEdit;
-    btndBAbsAbsToDb: TBitBtn;
-    btndBAbsDbToAbs: TBitBtn;
     gbFreqWave: TGroupBox;
     gbFreqWaveUnits: TGroupBox;
     gbFreqWaveUnitsKm: TGroupBox;
@@ -33,8 +28,6 @@ type
     rbFreqWaveUnitsmm: TRadioButton;
     etFreqWaveFrequency: TEdit;
     etFreqWaveWavelength: TEdit;
-    btnFreqWaveFreqtoWave: TBitBtn;
-    btnFreqWaveWaveToFreq: TBitBtn;
     Label3: TLabel;
     Label4: TLabel;
     Label5: TLabel;
@@ -45,16 +38,12 @@ type
     Label7: TLabel;
     Label8: TLabel;
     Label9: TLabel;
-    btnSpreadLossDistance: TBitBtn;
-    btnSpreadLossSpreadingLoss: TBitBtn;
     gbPathLoss: TGroupBox;
     etPathLossDistance: TEdit;
     etPathLossFrequency: TEdit;
     Label10: TLabel;
     Label11: TLabel;
     Label12: TLabel;
-    btnPathLossDistance: TBitBtn;
-    btnPathLOssFrequency: TBitBtn;
     gbPathLossUnits: TGroupBox;
     rbPathLossUnitsGHz: TRadioButton;
     rbPathLossUnitsMHz: TRadioButton;
@@ -63,7 +52,6 @@ type
     etPathLossPathLoss: TEdit;
     Label13: TLabel;
     Label14: TLabel;
-    btnPathLossPathLoss: TBitBtn;
     gbNoiseTemp: TGroupBox;
     Label15: TLabel;
     etNoiseTempThermalNoise: TEdit;
@@ -75,9 +63,6 @@ type
     Label19: TLabel;
     Label20: TLabel;
     Label21: TLabel;
-    btnNoiseTempThermalNoise: TBitBtn;
-    btnNoiseTempTemperature: TBitBtn;
-    btnNoiseTempBandwidth: TBitBtn;
     tsPeriod: TTabSheet;
     gbPeriod: TGroupBox;
     Label22: TLabel;
@@ -118,15 +103,11 @@ type
     Label32: TLabel;
     Label33: TLabel;
     Label35: TLabel;
-    btnGMaxDishSize: TBitBtn;
-    btnGmaxEfficiency: TBitBtn;
-    btnGmaxPeakGain: TBitBtn;
     gbGMaxUnits: TGroupBox;
     rbGmaxUnitsGHz: TRadioButton;
     rbGmaxUnitsMHz: TRadioButton;
     rbGmaxUnitsKHz: TRadioButton;
     rbGmaxUnitsHz: TRadioButton;
-    btnGmaxFrequency: TBitBtn;
     etGMaxFrequency: TEdit;
     Label37: TLabel;
     tsTheta3dB: TTabSheet;
@@ -139,9 +120,6 @@ type
     Label38: TLabel;
     Label39: TLabel;
     Label41: TLabel;
-    btnTheta3dBPeakGain: TBitBtn;
-    btnTheta3dBEfficiency: TBitBtn;
-    btnTheta3dBHalfPowerBW: TBitBtn;
     tsGRel: TTabSheet;
     GroupBox6: TGroupBox;
     Label42: TLabel;
@@ -151,9 +129,6 @@ type
     etGRelHalfPowerBW: TEdit;
     etGRelOffaxisAngle: TEdit;
     etGRelRelativeGain: TEdit;
-    btnGRelHalfPowerBW: TBitBtn;
-    btnGRelOffaxisAngle: TBitBtn;
-    btnGRelRelativeGain: TBitBtn;
     Label46: TLabel;
     etGRelPeakGain: TEdit;
     Label47: TLabel;
@@ -171,28 +146,42 @@ type
     etGdivTPeakGain: TEdit;
     etGdivTTemperature: TEdit;
     etGdivTGdivT: TEdit;
-    btnGdivTPeakGain: TBitBtn;
-    btnGdivTTemperature: TBitBtn;
-    btnGdivTGdivT: TBitBtn;
     Label55: TLabel;
     etdBAbsPAbs: TEdit;
     etdBAbsPdB: TEdit;
-    btndBAbsPAbstoPdB: TBitBtn;
-    btndBAbsPdBtoPAbs: TBitBtn;
     Label109: TLabel;
     Label110: TLabel;
-    Label111: TLabel;
     etGRelEfficiency: TEdit;
     MainMenu1: TMainMenu;
     Help1: TMenuItem;
     Label56: TLabel;
-    Bevel1: TBevel;
-    Label1: TLabel;
-    Label2: TLabel;
     Label75: TLabel;
     Label57: TLabel;
-    procedure btndBAbsAbsToDbClick(Sender: TObject);
-    procedure btndBAbsDbToAbsClick(Sender: TObject);
+    STButton1: TSTButton;
+    btnGMaxDishSize: TSTButton;
+    STButton3: TSTButton;
+    STButton4: TSTButton;
+    btnTheta3dBPeakGain: TSTButton;
+    btnTheta3dBEfficiency: TSTButton;
+    btnTheta3dBHalfPowerBW: TSTButton;
+    STButton2: TSTButton;
+    STButton5: TSTButton;
+    STButton6: TSTButton;
+    STButton7: TSTButton;
+    STButton8: TSTButton;
+    STButton10: TSTButton;
+    STButton11: TSTButton;
+    STButton9: TSTButton;
+    btnGRelHalfPowerBW: TSTButton;
+    btnGRelOffaxisAngle: TSTButton;
+    STButton14: TSTButton;
+    STButton12: TSTButton;
+    STButton13: TSTButton;
+    STButton15: TSTButton;
+    btnFreqWaveFreqtoWave: TSTButton;
+    btnFreqWaveWaveToFreq: TSTButton;
+    STButton18: TSTButton;
+    STButton19: TSTButton;
     procedure btndBAbsPAbstoPdBClick(Sender: TObject);
     procedure btndBAbsPdBtoPAbsClick(Sender: TObject);
     procedure btnGmaxPeakGainClick(Sender: TObject);
@@ -226,6 +215,10 @@ type
     procedure btnGmaxEfficiencyClick(Sender: TObject);
     procedure btnGMaxDishSizeClick(Sender: TObject);
     procedure btnGmaxFrequencyClick(Sender: TObject);
+    procedure etGmaxEfficiencyExit(Sender: TObject);
+    procedure etTheta3dBEfficiencyExit(Sender: TObject);
+    procedure Help1Click(Sender: TObject);
+    procedure cbGRelPatternChange(Sender: TObject);
   private
     { Private declarations }
   public
@@ -240,24 +233,14 @@ implementation
 {$R *.dfm}
 Uses Math, Constants;
 
-procedure TfCalculation.btndBAbsAbsToDbClick(Sender: TObject);
-begin
-    etdBAbsdB.Text:=FloatToStr(20*log10(StrToFloat(etdBAbsAbs.Text)));
-end;
-
-procedure TfCalculation.btndBAbsDbToAbsClick(Sender: TObject);
-begin
-    etdBAbsAbs.Text:=FloatToStr(Power(10,StrToFloat(etdBAbsdB.Text)/20));
-end;
-
 procedure TfCalculation.btndBAbsPAbstoPdBClick(Sender: TObject);
 begin
-    etdBAbsPdB.Text:=FloatToStr(10*log10(StrToFloat(etdBAbsPAbs.Text)));
+    etdBAbsPdB.Text:=FloatToStr(RoundTo(10*log10(StrToFloat(etdBAbsPAbs.Text)),RoundToRange));
 end;
 
 procedure TfCalculation.btndBAbsPdBtoPAbsClick(Sender: TObject);
 begin
-    etdBAbsPAbs.Text:=FloatToStr(Power(10,StrToFloat(etdBAbsPdB.Text)/10));
+    etdBAbsPAbs.Text:=FloatToStr(RoundTo(Power(10,StrToFloat(etdBAbsPdB.Text)/10),RoundToRange));
 end;
 
 procedure TfCalculation.btnGmaxPeakGainClick(Sender: TObject);
@@ -273,7 +256,7 @@ begin
         else
             if rbGmaxUnitsKHz.Checked then
                 f:=Power(10,3)*f;
-    etGmaxPeakGain.Text:=FloatToStr(10*log10(StrToFloat(etGMaxEfficiency.Text)*sqr(pi*StrToFloat(etGMaxDishSize.Text)*f/light_velocity)));
+    etGmaxPeakGain.Text:=FloatToStr(RoundTo(10*log10(StrToFloat(etGMaxEfficiency.Text)*sqr(pi*StrToFloat(etGMaxDishSize.Text)*f/light_velocity)),RoundToRange));
 end;
 
 procedure TfCalculation.btnGmaxEfficiencyClick(Sender: TObject);
@@ -289,7 +272,7 @@ begin
         else
             if rbGmaxUnitsKHz.Checked then
                 f:=Power(10,3)*f;
-    etGmaxEfficiency.Text:=FloatToStr(Power(10,StrToFloat(etGmaxPeakGain.Text)/10)*sqr(light_velocity)/sqr(pi*StrToFloat(etGmaxDishSize.Text)*f));
+    etGmaxEfficiency.Text:=FloatToStr(RoundTo(Power(10,StrToFloat(etGmaxPeakGain.Text)/10)*sqr(light_velocity)/sqr(pi*StrToFloat(etGmaxDishSize.Text)*f),RoundToRange));
 end;
 
 
@@ -306,7 +289,7 @@ begin
         else
             if rbGmaxUnitsKHz.Checked then
                 f:=f/Power(10,3);
-    etGmaxFrequency.Text:=FloatToStr(f);
+    etGmaxFrequency.Text:=FloatToStr(RoundTo(f,RoundToRange));
 end;
 
 procedure TfCalculation.btnGMaxDishSizeClick(Sender: TObject);
@@ -322,7 +305,7 @@ begin
         else
             if rbGmaxUnitsKHz.Checked then
                 f:=Power(10,3)*f;
-    etGmaxDishSize.Text:=FloatToStr(light_velocity*sqrt(Power(10,StrToFloat(etGmaxPeakGain.Text)/10)/(sqr(pi*f)*StrToFloat(etGmaxEfficiency.Text))));
+    etGmaxDishSize.Text:=FloatToStr(RoundTo(light_velocity*sqrt(Power(10,StrToFloat(etGmaxPeakGain.Text)/10)/(sqr(pi*f)*StrToFloat(etGmaxEfficiency.Text))),RoundToRange));
 end;
 
 procedure TfCalculation.btnFreqWaveFreqtoWaveClick(Sender: TObject);
@@ -347,7 +330,7 @@ begin
         else
             if rbFreqWaveUnitsmm.Checked then
                 l:=l*1000;
-    etFreqWaveWavelength.Text:=FloatToSTr(l);
+    etFreqWaveWavelength.Text:=FloatToSTr(RoundTo(l,RoundToRange));
 end;
 
 procedure TfCalculation.btnFreqWaveWaveToFreqClick(Sender: TObject);
@@ -372,32 +355,32 @@ begin
         else
             if rbFreqWaveUnitsKHz.Checked then
                 f:=f/power(10,3);
-    etFreqWaveFrequency.Text:=FloatToSTr(f);
+    etFreqWaveFrequency.Text:=FloatToSTr(RoundTo(f,RoundToRange));
 end;
 
 procedure TfCalculation.btnTheta3dBPeakGainClick(Sender: TObject);
 begin
-    etTheta3dBPeakGain.Text:=FloatToStr(10*log10(StrToFloat(etTheta3dBEfficiency.Text)*sqr(pi*70/StrToFloat(etTheta3dBHalfPowerBW.Text))));
+    etTheta3dBPeakGain.Text:=FloatToStr(RoundTo(10*log10(StrToFloat(etTheta3dBEfficiency.Text)*sqr(pi*70/StrToFloat(etTheta3dBHalfPowerBW.Text))),RoundToRange));
 end;
 
 procedure TfCalculation.btnTheta3dBEfficiencyClick(Sender: TObject);
 begin
-    etTheta3dBEfficiency.Text:=FloatToStr(Power(10,StrToFloat(etTheta3dBPeakGain.Text)/10)*sqr(StrToFloat(etTheta3dBHalfPowerBW.Text))/sqr(pi*70));
+    etTheta3dBEfficiency.Text:=FloatToStr(RoundTo(Power(10,StrToFloat(etTheta3dBPeakGain.Text)/10)*sqr(StrToFloat(etTheta3dBHalfPowerBW.Text))/sqr(pi*70),RoundToRange));
 end;
 
 procedure TfCalculation.btnTheta3dBHalfPowerBWClick(Sender: TObject);
 begin
-    etTheta3dBHalfPowerBW.Text:=FloatToStr(70*pi*sqrt(StrToFloat(etTheta3dBEfficiency.Text)/Power(10,StrToFloat(etTheta3dBPeakGain.Text)/10)));
+    etTheta3dBHalfPowerBW.Text:=FloatToStr(RoundTo(70*pi*sqrt(StrToFloat(etTheta3dBEfficiency.Text)/Power(10,StrToFloat(etTheta3dBPeakGain.Text)/10)),RoundToRange));
 end;
 
 procedure TfCalculation.btnSpreadLossSpreadingLossClick(Sender: TObject);
 begin
-    etSpreadLossSpreadingLoss.Text:=FloatToStr(abs(10*log10(1/(4*pi*sqr(StrToFloat(etSpreadLossDistance.Text)*1000)))));
+    etSpreadLossSpreadingLoss.Text:=FloatToStr(RoundTo(abs(10*log10(1/(4*pi*sqr(StrToFloat(etSpreadLossDistance.Text)*1000)))),RoundToRange));
 end;
 
 procedure TfCalculation.btnSpreadLossDistanceClick(Sender: TObject);
 begin
-    etSpreadLossDistance.Text:=FloatToStr(sqrt(1/(4*pi*Power(10,-StrToFloat(etSpreadLossSpreadingLoss.Text)/10)))/1000);
+    etSpreadLossDistance.Text:=FloatToStr(RoundTo(sqrt(1/(4*pi*Power(10,-StrToFloat(etSpreadLossSpreadingLoss.Text)/10)))/1000,RoundToRange));
 end;
 
 procedure TfCalculation.btnGRelRelativeGainClick(Sender: TObject);
@@ -407,7 +390,7 @@ begin
     Fi:=StrToFloat(etGRelOffaxisAngle.Text);
     case cbGRelPattern.ItemIndex of
         0 : begin //parabolic
-                etGRelRelativeGain.Text:=FloatToStr(-12*sqr(Fi/StrToFloat(etGRelHalfPowerBW.Text)));
+                etGRelRelativeGain.Text:=FloatToStr(RoundTo(-12*sqr(Fi/StrToFloat(etGRelHalfPowerBW.Text)),RoundToRange));
             end;
         1 : begin
                 Gmax:=Power(10,StrToFloat(etGRelPeakGain.Text)/10);
@@ -417,16 +400,16 @@ begin
                 Fim:=20*sqrt(Gmax-G1)/DdivL;
                 Fir:=15.85*Power(DdivL,-0.6);
                 if  (Fi<=Fim) and (Fi>=0) then
-                    etGRelRelativeGain.Text:=FloatToStr(0.0025*sqr(DdivL*Fi))
+                    etGRelRelativeGain.Text:=FloatToStr(RoundTo(0.0025*sqr(DdivL*Fi),RoundToRange))
                 else
                     if Fi<=Fir then
-                        etGRelRelativeGain.Text:=FloatToStr(G1-Gmax)
+                        etGRelRelativeGain.Text:=FloatToStr(RoundTo(G1-Gmax,RoundToRange))
                     else
                         if Fi<=36.3 then
-                            etGRelRelativeGain.Text:=FloatToStr(29-25*log10(Fi)-Gmax)
+                            etGRelRelativeGain.Text:=FloatToStr(RoundTo(29-25*log10(Fi)-Gmax,RoundToRange))
                         else
                             if Fi<=180 then
-                                etGRelRelativeGain.Text:=FloatToStr(-10-Gmax)
+                                etGRelRelativeGain.Text:=FloatToStr(RoundTo(-10-Gmax,RoundToRange))
                             else
                                 raise EInvalidArgument.Create(SGRelError);
             end;
@@ -438,16 +421,16 @@ begin
                 Fim:=20*sqrt(Gmax-G1)/DdivL;
                 Fir:=15.85*Power(DdivL,-0.6);
                 if  (Fi<=Fim) and (Fi>=0) then
-                    etGRelRelativeGain.Text:=FloatToStr(0.0025*sqr(DdivL*Fi))
+                    etGRelRelativeGain.Text:=FloatToStr(RoundTo(0.0025*sqr(DdivL*Fi),RoundToRange))
                 else
                     if Fi<=Fir then
-                        etGRelRelativeGain.Text:=FloatToStr(G1-Gmax)
+                        etGRelRelativeGain.Text:=FloatToStr(RoundTo(G1-Gmax,RoundToRange))
                     else
                         if Fi<=48 then
-                            etGRelRelativeGain.Text:=FloatToStr(32-25*log10(Fi)-Gmax)
+                            etGRelRelativeGain.Text:=FloatToStr(RoundTo(32-25*log10(Fi)-Gmax,RoundToRange))
                         else
                             if Fi<=180 then
-                                etGRelRelativeGain.Text:=FloatToStr(-10-Gmax)
+                                etGRelRelativeGain.Text:=FloatToStr(RoundTo(-10-Gmax,RoundToRange))
                             else
                                 raise EInvalidArgument.Create(SGRelError);
             end;
@@ -458,7 +441,7 @@ procedure TfCalculation.btnGRelOffaxisAngleClick(Sender: TObject);
 begin
     case cbGRelPattern.ItemIndex of
         0 : begin //parabolic
-                etGRelOffaxisAngle.Text:=FloatToStr(StrToFloat(etGRelHalfPowerBW.Text)*sqrt(-StrToFloat(etGRelRelativeGain.Text)/12));
+                etGRelOffaxisAngle.Text:=FloatToStr(RoundTo(StrToFloat(etGRelHalfPowerBW.Text)*sqrt(-StrToFloat(etGRelRelativeGain.Text)/12),RoundToRange));
             end;
         1 : begin
             end;
@@ -471,7 +454,7 @@ procedure TfCalculation.btnGRelHalfPowerBWClick(Sender: TObject);
 begin
     case cbGRelPattern.ItemIndex of
         0 : begin //parabolic
-                etGRelHalfPowerBW.Text:=FloatToStr(StrToFloat(etGRelOffaxisAngle.Text)/sqrt(-StrToFloat(etGRelRelativeGain.Text)/12));
+                etGRelHalfPowerBW.Text:=FloatToStr(RoundTo(StrToFloat(etGRelOffaxisAngle.Text)/sqrt(-StrToFloat(etGRelRelativeGain.Text)/12),RoundToRange));
             end;
         1 : begin
             end;
@@ -493,7 +476,7 @@ begin
         else
             if rbPathLossUnitsHz.Checked then
                 f:=f/Power(10,9);
-    etPathLossPathLoss.Text:=FloatToStr(92.45+20*log10(f)+20*log10(StrToFloat(etPathLossDistance.Text)));
+    etPathLossPathLoss.Text:=FloatToStr(RoundTo(92.45+20*log10(f)+20*log10(StrToFloat(etPathLossDistance.Text)),RoundToRange));
 end;
 
 procedure TfCalculation.btnPathLossDistanceClick(Sender: TObject);
@@ -509,7 +492,7 @@ begin
         else
             if rbPathLossUnitsHz.Checked then
                 f:=f/Power(10,9);
-    etPathLossDistance.Text:=FloatToStr(Power(10,(StrToFloat(etPathLossPathLoss.Text)-92.45-20*log10(f))/20));
+    etPathLossDistance.Text:=FloatToStr(RoundTo(Power(10,(StrToFloat(etPathLossPathLoss.Text)-92.45-20*log10(f))/20),RoundToRange));
 end;
 
 procedure TfCalculation.btnPathLOssFrequencyClick(Sender: TObject);
@@ -525,37 +508,42 @@ begin
         else
             if rbPathLossUnitsHz.Checked then
                 f:=f*Power(10,9);
-    etPathLossFrequency.Text:=FloatToStr(f);
+    etPathLossFrequency.Text:=FloatToStr(RoundTo(f,RoundToRange));
 end;
 
 procedure TfCalculation.btnGdivTGdivTClick(Sender: TObject);
 begin
-    etGdivTGdivT.Text:=FloatToStr(StrToFloat(etGdivTPeakGain.Text)-10*log10(StrToFloat(etGdivTTemperature.Text)));
+    etGdivTGdivT.Text:=FloatToStr(RoundTo(StrToFloat(etGdivTPeakGain.Text)-10*log10(StrToFloat(etGdivTTemperature.Text)),RoundToRange));
 end;
 
 procedure TfCalculation.btnGdivTTemperatureClick(Sender: TObject);
 begin
-    etGdivTTemperature.Text:=FloatToStr(Power(10,(StrToFloat(etGdivTPeakGain.Text)-StrToFloat(etGdivTGdivT.Text))/10));
+    etGdivTTemperature.Text:=FloatToStr(RoundTo(Power(10,(StrToFloat(etGdivTPeakGain.Text)-StrToFloat(etGdivTGdivT.Text))/10),RoundToRange));
 end;
 
 procedure TfCalculation.btnGdivTPeakGainClick(Sender: TObject);
 begin
-    etGdivTPeakGain.Text:=FloatToStr(StrToFloat(etGdivTGdivT.Text)+10*log10(StrToFloat(etGdivTTemperature.Text)));
+    etGdivTPeakGain.Text:=FloatToStr(RoundTo(StrToFloat(etGdivTGdivT.Text)+10*log10(StrToFloat(etGdivTTemperature.Text)),RoundToRange));
 end;
 
 procedure TfCalculation.btnNoiseTempThermalNoiseClick(Sender: TObject);
 begin
-    etNoiseTempThermalNoise.Text:=FloatToStr(k_Boltzmann+10*log10(StrToFloat(etNoiseTempTemperature.Text)*StrToFloat(etNoiseTempBandwidth.Text)));
+    etNoiseTempThermalNoise.Text:=FloatToStr(RoundTo(k_Boltzmann+10*log10(StrToFloat(etNoiseTempTemperature.Text)*StrToFloat(etNoiseTempBandwidth.Text)),RoundToRange));
 end;
 
 procedure TfCalculation.btnNoiseTempTemperatureClick(Sender: TObject);
+var
+    N,TempB,P : double;
 begin
-    etNoiseTempTemperature.Text:=FloatToStr(Power(10,(StrToFloat(etNoiseTempThermalNoise.Text)-k_Boltzmann)/10)/StrToFloat(etNoiseTempBandwidth.Text));
+    N:=StrToFloat(etNoiseTempThermalNoise.Text);
+    TempB:=StrToFloat(etNoiseTempBandwidth.Text);
+    P:=(N-k_Boltzmann)/10;
+    etNoiseTempTemperature.Text:=FloatToStr(RoundTo(Power(10,P)/TempB,RoundToRange));
 end;
 
 procedure TfCalculation.btnNoiseTempBandwidthClick(Sender: TObject);
 begin
-    etNoiseTempBandwidth.Text:=FloatToStr(Power(10,(StrToFloat(etNoiseTempThermalNoise.Text)-k_Boltzmann)/10)/StrToFloat(etNoiseTempTemperature.Text));
+    etNoiseTempBandwidth.Text:=FloatToStr(RoundTo(Power(10,(StrToFloat(etNoiseTempThermalNoise.Text)-k_Boltzmann)/10)/StrToFloat(etNoiseTempTemperature.Text),RoundToRange));
 end;
 
 procedure TfCalculation.etAnglesSatelliteHeightExit(Sender: TObject);
@@ -568,20 +556,20 @@ begin
     d:=StrToFloat(etAnglesDistanceToEarth.Text);
     if rbAnglesElevationAngle.Checked then
       begin
-        etAnglesDistanceToEarth.Text:=FloatToSTr(Re*cos(EAng*pi/180+pi/2)+sqrt(sqr(Re*cos(EAng*pi/180+pi/2))+2*Re*h+sqr(h)));
-        etAnglesAngleAtSatellite.Text:=FloatToStr(arcsin(Re*sin(EAng*pi/180+pi/2)/(Re+h))*180/pi);
+        etAnglesDistanceToEarth.Text:=FloatToStr(RoundTo(Re*cos(EAng*pi/180+pi/2)+sqrt(sqr(Re*cos(EAng*pi/180+pi/2))+2*Re*h+sqr(h)),RoundToRange));
+        etAnglesAngleAtSatellite.Text:=FloatToStr(RoundTo(arcsin(Re*sin(EAng*pi/180+pi/2)/(Re+h))*180/pi,RoundToRange));
       end
     else
         if rbAnglesAngleAtSatellite.Checked then
           begin
-            etAnglesDistanceToEarth.Text:=FloatToStr((Re+h)*cos(SAng*pi/180)-sqrt(sqr((Re+h)*cos(SAng*pi/180))-2*Re*h-sqr(h)));
-            etAnglesElevationAngle.Text:=FloatToStr(abs(arcsin((Re+h)*sin(SAng*pi/180)/Re)-pi/2)*180/pi);
+            etAnglesDistanceToEarth.Text:=FloatToStr(RoundTo((Re+h)*cos(SAng*pi/180)-sqrt(sqr((Re+h)*cos(SAng*pi/180))-2*Re*h-sqr(h)),RoundToRange));
+            etAnglesElevationAngle.Text:=FloatToStr(RoundTo(abs(arcsin((Re+h)*sin(SAng*pi/180)/Re)-pi/2)*180/pi,RoundToRange));
           end
         else
             if rbAnglesDistanceToEarth.Checked then
               begin
-                etAnglesElevationAngle.Text:=FloatToStr(abs(arccos((sqr(d)+sqr(Re)-sqr(Re+h))/(2*d*Re))-pi/2)*180/pi);
-                etAnglesAngleAtSatellite.Text:=FloatToStr(abs(arccos((sqr(d)+sqr(Re+h)-sqr(Re))/(2*d*(Re+h))))*180/pi);
+                etAnglesElevationAngle.Text:=FloatToStr(RoundTo(abs(arccos((sqr(d)+sqr(Re)-sqr(Re+h))/(2*d*Re))-pi/2)*180/pi,RoundToRange));
+                etAnglesAngleAtSatellite.Text:=FloatToStr(RoundTo(abs(arccos((sqr(d)+sqr(Re+h)-sqr(Re))/(2*d*(Re+h))))*180/pi,RoundToRange));
               end;
 end;
 
@@ -595,20 +583,20 @@ begin
     d:=StrToFloat(etAnglesDistanceToEarth.Text);
     if rbAnglesSatelliteHeight.Checked then
       begin
-        etAnglesDistanceToEarth.Text:=FloatToSTr(Re*cos(EAng*pi/180+pi/2)+sqrt(sqr(Re*cos(EAng*pi/180+pi/2))+2*Re*h+sqr(h)));
-        etAnglesAngleAtSatellite.Text:=FloatToStr(arcsin(Re*sin(EAng*pi/180+pi/2)/(Re+h))*180/pi);
+        etAnglesDistanceToEarth.Text:=FloatToSTr(RoundTo(Re*cos(EAng*pi/180+pi/2)+sqrt(sqr(Re*cos(EAng*pi/180+pi/2))+2*Re*h+sqr(h)),RoundToRange));
+        etAnglesAngleAtSatellite.Text:=FloatToStr(RoundTo(arcsin(Re*sin(EAng*pi/180+pi/2)/(Re+h))*180/pi,RoundToRange));
       end
     else
         if rbAnglesAngleAtSatellite.Checked then
           begin
-            etAnglesDistanceToEarth.Text:=FloatToStr(Re*sin(pi/2-SAng*pi/180-EAng*pi/180)/sin(SAng*pi/180));
-            etAnglesSatelliteHeight.Text:=FloatToStr(Re*sin(EAng*pi/180+pi/2)/sin(SAng*pi/180)-Re);
+            etAnglesDistanceToEarth.Text:=FloatToStr(RoundTo(Re*sin(pi/2-SAng*pi/180-EAng*pi/180)/sin(SAng*pi/180),RoundToRange));
+            etAnglesSatelliteHeight.Text:=FloatToStr(RoundTo(Re*sin(EAng*pi/180+pi/2)/sin(SAng*pi/180)-Re,RoundToRange));
           end
         else
             if rbAnglesDistanceToEarth.Checked then
               begin
-                etAnglesSatelliteHeight.Text:=FloatToStr(sqrt(sqr(d)+sqr(Re)-2*d*Re*cos(EAng*pi/180+pi/2))-Re);
-                etAnglesAngleAtSatellite.Text:=FloatToStr(arcsin(Re*sin(EAng*pi/180+pi/2)/sqrt(sqr(d)+sqr(Re)-2*d*Re*cos(EAng*pi/180+pi/2)))*180/pi);
+                etAnglesSatelliteHeight.Text:=FloatToStr(RoundTo(sqrt(sqr(d)+sqr(Re)-2*d*Re*cos(EAng*pi/180+pi/2))-Re,RoundToRange));
+                etAnglesAngleAtSatellite.Text:=FloatToStr(RoundTo(arcsin(Re*sin(EAng*pi/180+pi/2)/sqrt(sqr(d)+sqr(Re)-2*d*Re*cos(EAng*pi/180+pi/2)))*180/pi,RoundToRange));
               end;
 end;
 
@@ -622,20 +610,20 @@ begin
     d:=StrToFloat(etAnglesDistanceToEarth.Text);
     if rbAnglesSatelliteHeight.Checked then
       begin
-        etAnglesDistanceToEarth.Text:=FloatToStr((Re+h)*cos(SAng*pi/180)-sqrt(sqr((Re+h)*cos(SAng*pi/180))-2*Re*h-sqr(h)));
-        etAnglesElevationAngle.Text:=FloatToStr(abs(arcsin((Re+h)*sin(SAng*pi/180)/Re)-pi/2)*180/pi);
+        etAnglesDistanceToEarth.Text:=FloatToStr(RoundTo((Re+h)*cos(SAng*pi/180)-sqrt(sqr((Re+h)*cos(SAng*pi/180))-2*Re*h-sqr(h)),RoundToRange));
+        etAnglesElevationAngle.Text:=FloatToStr(RoundTo(abs(arcsin((Re+h)*sin(SAng*pi/180)/Re)-pi/2)*180/pi,RoundToRange));
       end
     else
         if rbAnglesElevationAngle.Checked then
           begin
-            etAnglesDistanceToEarth.Text:=FloatToStr(Re*sin(pi/2-SAng*pi/180-EAng*pi/180)/sin(SAng*pi/180));
-            etAnglesSatelliteHeight.Text:=FloatToStr(Re*sin(EAng*pi/180+pi/2)/sin(SAng*pi/180)-Re);
+            etAnglesDistanceToEarth.Text:=FloatToStr(RoundTo(Re*sin(pi/2-SAng*pi/180-EAng*pi/180)/sin(SAng*pi/180),RoundToRange));
+            etAnglesSatelliteHeight.Text:=FloatToStr(RoundTo(Re*sin(EAng*pi/180+pi/2)/sin(SAng*pi/180)-Re,RoundToRange));
           end
         else
             if rbAnglesDistanceToEarth.Checked then
               begin
-                etAnglesSatelliteHeight.Text:=FloatToStr(d*cos(SAng*pi/180)-Re+sqrt(sqr(Re)+sqr(d*cos(SAng*pi/180))-sqr(d)));
-                etAnglesElevationAngle.Text:=FloatToStr(abs(arcsin(sin(SAng*pi/180)*(d*cos(SAng*pi/180)+sqrt(sqr(Re)-sqr(d)+sqr(d*cos(SAng*pi/180))))/Re)-pi/2)*180/pi);
+                etAnglesSatelliteHeight.Text:=FloatToStr(RoundTo(d*cos(SAng*pi/180)-Re+sqrt(sqr(Re)+sqr(d*cos(SAng*pi/180))-sqr(d)),RoundToRange));
+                etAnglesElevationAngle.Text:=FloatToStr(RoundTo(abs(arcsin(sin(SAng*pi/180)*(d*cos(SAng*pi/180)+sqrt(sqr(Re)-sqr(d)+sqr(d*cos(SAng*pi/180))))/Re)-pi/2)*180/pi,RoundToRange));
               end;
 end;
 
@@ -649,39 +637,39 @@ begin
     d:=StrToFloat(etAnglesDistanceToEarth.Text);
     if rbAnglesSatelliteHeight.Checked then
       begin
-        etAnglesElevationAngle.Text:=FloatToStr(abs(arccos((sqr(d)+sqr(Re)-sqr(Re+h))/(2*d*Re))-pi/2)*180/pi);
-        etAnglesAngleAtSatellite.Text:=FloatToStr(abs(arccos((sqr(d)+sqr(Re+h)-sqr(Re))/(2*d*(Re+h))))*180/pi);
+        etAnglesElevationAngle.Text:=FloatToStr(RoundTo(abs(arccos((sqr(d)+sqr(Re)-sqr(Re+h))/(2*d*Re))-pi/2)*180/pi,RoundToRange));
+        etAnglesAngleAtSatellite.Text:=FloatToStr(RoundTo(abs(arccos((sqr(d)+sqr(Re+h)-sqr(Re))/(2*d*(Re+h))))*180/pi,RoundToRange));
       end
     else
         if rbAnglesElevationAngle.Checked then
           begin
-            etAnglesSatelliteHeight.Text:=FloatToStr(sqrt(sqr(d)+sqr(Re)-2*d*Re*cos(EAng*pi/180+pi/2))-Re);
-            etAnglesAngleAtSatellite.Text:=FloatToStr(arcsin(Re*sin(EAng*pi/180+pi/2)/sqrt(sqr(d)+sqr(Re)-2*d*Re*cos(EAng*pi/180+pi/2)))*180/pi);
+            etAnglesSatelliteHeight.Text:=FloatToStr(RoundTo(sqrt(sqr(d)+sqr(Re)-2*d*Re*cos(EAng*pi/180+pi/2))-Re,RoundToRange));
+            etAnglesAngleAtSatellite.Text:=FloatToStr(RoundTo(arcsin(Re*sin(EAng*pi/180+pi/2)/sqrt(sqr(d)+sqr(Re)-2*d*Re*cos(EAng*pi/180+pi/2)))*180/pi,RoundToRange));
           end
         else
             if rbAnglesAngleAtSatellite.Checked then
               begin
-                etAnglesSatelliteHeight.Text:=FloatToStr(d*cos(SAng*pi/180)-Re+sqrt(sqr(Re)+sqr(d*cos(SAng*pi/180))-sqr(d)));
-                etAnglesElevationAngle.Text:=FloatToStr(abs(arcsin(sin(SAng*pi/180)*(d*cos(SAng*pi/180)+sqrt(sqr(Re)-sqr(d)+sqr(d*cos(SAng*pi/180))))/Re)-pi/2)*180/pi);
+                etAnglesSatelliteHeight.Text:=FloatToStr(RoundTo(d*cos(SAng*pi/180)-Re+sqrt(sqr(Re)+sqr(d*cos(SAng*pi/180))-sqr(d)),RoundToRange));
+                etAnglesElevationAngle.Text:=FloatToStr(RoundTo(abs(arcsin(sin(SAng*pi/180)*(d*cos(SAng*pi/180)+sqrt(sqr(Re)-sqr(d)+sqr(d*cos(SAng*pi/180))))/Re)-pi/2)*180/pi,RoundToRange));
               end;
 end;
 
 procedure TfCalculation.etPeriodRadiusOfOrbitExit(Sender: TObject);
 begin
-    etPeriodPeriodOfCircOrb.Text:=FloatToStr(2*pi/60*sqrt(Power(StrToFloat(etPeriodRadiusOfOrbit.Text),3)/Mju));
-    etPeriodStationHeight.Text:=FloatToStr(StrToFloat(etPeriodRadiusOfOrbit.Text)-Re);
+    etPeriodPeriodOfCircOrb.Text:=FloatToStr(RoundTo(2*pi/60*sqrt(Power(StrToFloat(etPeriodRadiusOfOrbit.Text),3)/Mju),RoundToRange));
+    etPeriodStationHeight.Text:=FloatToStr(RoundTo(StrToFloat(etPeriodRadiusOfOrbit.Text)-Re,RoundToRange));
 end;
 
 procedure TfCalculation.etPeriodStationHeightExit(Sender: TObject);
 begin
-    etPeriodRadiusOfOrbit.Text:=FloatToStr(StrToFloat(etPeriodStationHeight.Text)+Re);
-    etPeriodPeriodOfCircOrb.Text:=FloatToStr(2*pi/60*sqrt(Power(StrToFloat(etPeriodStationHeight.Text)+Re,3)/Mju));
+    etPeriodRadiusOfOrbit.Text:=FloatToStr(RoundTo(StrToFloat(etPeriodStationHeight.Text)+Re,RoundToRange));
+    etPeriodPeriodOfCircOrb.Text:=FloatToStr(RoundTo(2*pi/60*sqrt(Power(StrToFloat(etPeriodStationHeight.Text)+Re,3)/Mju),RoundToRange));
 end;
 
 procedure TfCalculation.etPeriodPeriodOfCircOrbExit(Sender: TObject);
 begin
-    etPeriodRadiusOfOrbit.Text:=FloatToStr(Power(Mju*sqr(StrToFloat(etPeriodPeriodOfCircOrb.Text)*60)/sqr(2*pi),1/3));
-    etPeriodStationHeight.Text:=FloatToStr(Power(Mju*sqr(StrToFloat(etPeriodPeriodOfCircOrb.Text)*60)/sqr(2*pi),1/3)-Re);
+    etPeriodRadiusOfOrbit.Text:=FloatToStr(RoundTo(Power(Mju*sqr(StrToFloat(etPeriodPeriodOfCircOrb.Text)*60)/sqr(2*pi),1/3),RoundToRange));
+    etPeriodStationHeight.Text:=FloatToStr(RoundTo(Power(Mju*sqr(StrToFloat(etPeriodPeriodOfCircOrb.Text)*60)/sqr(2*pi),1/3)-Re,RoundToRange));
 end;
 
 procedure TfCalculation.OnKeyPress(Sender: TObject; var Key: Char);
@@ -689,7 +677,55 @@ begin
     if not (Key in ['0'..'9','-',decimalseparator,chr(8)]) then Key:=chr(27);
 end;
 
+procedure TfCalculation.etGmaxEfficiencyExit(Sender: TObject);
+Var
+    i : double;
+begin
+    try
+        i:=StrToFloat((Sender as TEdit).Text);
+        if (i>=1) or (i<=0) then
+            raise EConvertError.Create(SGmaxEfficiencyConvertError);
+    except
+        (Sender as TEdit).SetFocus;
+        raise;
+    end;
+end;
 
+procedure TfCalculation.etTheta3dBEfficiencyExit(Sender: TObject);
+Var
+    i : double;
+begin
+    try
+        i:=StrToFloat((Sender as TEdit).Text);
+        if (i>=1) or (i<=0) then
+            raise EConvertError.Create(SGmaxEfficiencyConvertError);
+    except
+        (Sender as TEdit).SetFocus;
+        raise;
+    end;
+end;
 
+procedure TfCalculation.Help1Click(Sender: TObject);
+begin
+    Application.HelpFile:=ExtractFilePath(Application.ExeName)+SHelpFile;
+    Application.HelpJump('');
+end;
+
+procedure TfCalculation.cbGRelPatternChange(Sender: TObject);
+begin
+    if cbGRelPattern.ItemIndex=0 then
+      begin
+        etGRelHalfPowerBW.Enabled:=true;
+        btnGRelHalfPowerBW.Enabled:=true;
+        btnGRelOffaxisAngle.Enabled:=true;
+      end
+    else
+      begin
+        etGRelHalfPowerBW.Enabled:=false;
+        btnGRelHalfPowerBW.Enabled:=false;
+        btnGRelOffaxisAngle.Enabled:=false;
+      end;
+
+end;
 
 end.

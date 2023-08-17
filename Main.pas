@@ -4,28 +4,33 @@ interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls, Buttons, Menus, ExtCtrls;
+  Dialogs, StdCtrls, Buttons, Menus, ExtCtrls, ImgList, STButton;
 
 type
   TfMain = class(TForm)
-    btnOffAxisGain: TBitBtn;
-    btnArt22: TBitBtn;
-    btnAzimuthElevAngle: TBitBtn;
-    btnCalculator: TBitBtn;
-    btnArcOfVisiblity: TBitBtn;
-    btnArticle21: TBitBtn;
-    BitBtn1: TBitBtn;
     MainMenu1: TMainMenu;
     N1: TMenuItem;
-    Label1: TLabel;
-    Label2: TLabel;
-    Label3: TLabel;
-    Bevel1: TBevel;
-    Bevel2: TBevel;
-    Bevel3: TBevel;
-    Bevel4: TBevel;
     N2: TMenuItem;
     N3: TMenuItem;
+    StaticText1: TSTButton;
+    StaticText2: TSTButton;
+    StaticText3: TSTButton;
+    StaticText4: TSTButton;
+    StaticText5: TSTButton;
+    StaticText6: TSTButton;
+    StaticText7: TSTButton;
+    Panel1: TPanel;
+    Panel2: TPanel;
+    Panel3: TPanel;
+    Panel4: TPanel;
+    Image1: TImage;
+    Image2: TImage;
+    Image3: TImage;
+    Image4: TImage;
+    Panel5: TPanel;
+    Panel6: TPanel;
+    Panel7: TPanel;
+    Panel8: TPanel;
     procedure btnOffAxisGainClick(Sender: TObject);
     procedure btnArt22Click(Sender: TObject);
     procedure btnCalculatorClick(Sender: TObject);
@@ -34,6 +39,7 @@ type
     procedure btnAzimuthElevAngleClick(Sender: TObject);
     procedure BitBtn1Click(Sender: TObject);
     procedure N2Click(Sender: TObject);
+    procedure N3Click(Sender: TObject);
   private
     { Private declarations }
   public
@@ -88,6 +94,12 @@ end;
 procedure TfMain.N2Click(Sender: TObject);
 begin
     Close();
+end;
+
+procedure TfMain.N3Click(Sender: TObject);
+begin
+    Application.HelpFile:=ExtractFilePath(Application.ExeName)+SHelpFile;
+    Application.HelpJump('');
 end;
 
 end.

@@ -1,11 +1,12 @@
 object fCalculation: TfCalculation
-  Left = 229
-  Top = 164
+  Left = 313
+  Top = 192
+  BorderIcons = [biSystemMenu]
   BorderStyle = bsSingle
   Caption = 'fCalculation'
-  ClientHeight = 328
+  ClientHeight = 278
   ClientWidth = 589
-  Color = 14155735
+  Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
@@ -20,9 +21,10 @@ object fCalculation: TfCalculation
     Left = 0
     Top = 0
     Width = 589
-    Height = 273
-    ActivePage = tsTheta3dB
-    Align = alTop
+    Height = 278
+    ActivePage = tsdbabs
+    Align = alClient
+    Style = tsFlatButtons
     TabOrder = 0
     object tsdbabs: TTabSheet
       Caption = 'dB-Abs'
@@ -31,112 +33,50 @@ object fCalculation: TfCalculation
         Left = 0
         Top = 0
         Width = 581
-        Height = 263
+        Height = 268
         Align = alClient
         TabOrder = 0
         object Label109: TLabel
-          Left = 32
+          Left = 8
           Top = 48
-          Width = 75
-          Height = 20
-          Caption = #1042#1077#1083#1080#1095#1080#1085#1072
+          Width = 164
+          Height = 19
+          Caption = #1040#1073#1089#1086#1083#1102#1090#1085#1072#1103' '#1074#1077#1083#1080#1095#1080#1085#1072
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label110: TLabel
           Left = 392
           Top = 48
-          Width = 174
-          Height = 20
+          Width = 165
+          Height = 19
           Caption = #1042#1077#1083#1080#1095#1080#1085#1072' '#1074' '#1076#1077#1094#1080#1073#1077#1083#1072#1093
-        end
-        object Label111: TLabel
-          Left = 127
-          Top = 144
-          Width = 326
-          Height = 40
-          Alignment = taCenter
-          Caption = 
-            #1056#1072#1089#1095#1077#1090' '#1085#1077#1084#1086#1097#1085#1086#1089#1090#1085#1099#1093' '#1093#1072#1088#1072#1082#1090#1077#1088#1080#1089#1090#1080#1082' ('#1085#1072#1087#1088#1103#1078#1077#1085#1085#1086#1089#1090#1100', '#1085#1072#1087#1088#1103#1078#1077#1085#1080#1077', '#1090#1086 +
-            #1082')'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
           Font.Height = -16
-          Font.Name = 'MS Sans Serif'
-          Font.Style = [fsBold]
+          Font.Name = 'Tahoma'
+          Font.Style = []
           ParentFont = False
-          WordWrap = True
         end
         object Label56: TLabel
-          Left = 140
+          Left = 73
           Top = 16
-          Width = 301
-          Height = 20
-          Caption = #1056#1072#1089#1095#1077#1090' '#1084#1086#1097#1085#1086#1089#1090#1085#1099#1093' '#1093#1072#1088#1072#1082#1090#1077#1088#1080#1089#1090#1080#1082
+          Width = 406
+          Height = 19
+          Caption = #1055#1077#1088#1077#1074#1086#1076' '#1072#1073#1089#1086#1083#1102#1090#1085#1099#1093' '#1074#1077#1083#1080#1095#1080#1085' '#1074' '#1086#1090#1085#1086#1089#1080#1090#1077#1083#1100#1085#1099#1077
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
           Font.Height = -16
-          Font.Name = 'MS Sans Serif'
+          Font.Name = 'Tahoma'
           Font.Style = [fsBold]
           ParentFont = False
         end
-        object Bevel1: TBevel
-          Left = 32
-          Top = 120
-          Width = 513
-          Height = 18
-          Shape = bsBottomLine
-        end
-        object Label1: TLabel
-          Left = 40
-          Top = 184
-          Width = 75
-          Height = 20
-          Caption = #1042#1077#1083#1080#1095#1080#1085#1072
-        end
-        object Label2: TLabel
-          Left = 392
-          Top = 184
-          Width = 174
-          Height = 20
-          Caption = #1042#1077#1083#1080#1095#1080#1085#1072' '#1074' '#1076#1077#1094#1080#1073#1077#1083#1072#1093
-        end
-        object etdBAbsAbs: TEdit
-          Left = 16
-          Top = 208
-          Width = 121
-          Height = 28
-          TabOrder = 4
-          Text = '1'
-          OnKeyPress = OnKeyPress
-        end
-        object etdBAbsdB: TEdit
-          Left = 432
-          Top = 208
-          Width = 121
-          Height = 28
-          TabOrder = 5
-          Text = '0'
-          OnKeyPress = OnKeyPress
-        end
-        object btndBAbsAbsToDb: TBitBtn
-          Left = 210
-          Top = 192
-          Width = 161
-          Height = 25
-          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100' >>'
-          TabOrder = 6
-          OnClick = btndBAbsAbsToDbClick
-        end
-        object btndBAbsDbToAbs: TBitBtn
-          Left = 210
-          Top = 224
-          Width = 161
-          Height = 25
-          Caption = '<< '#1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
-          TabOrder = 7
-          OnClick = btndBAbsDbToAbsClick
-        end
         object etdBAbsPAbs: TEdit
-          Left = 8
+          Left = 32
           Top = 72
           Width = 121
           Height = 28
@@ -153,21 +93,39 @@ object fCalculation: TfCalculation
           Text = '0'
           OnKeyPress = OnKeyPress
         end
-        object btndBAbsPAbstoPdB: TBitBtn
-          Left = 210
+        object STButton18: TSTButton
+          Left = 224
           Top = 56
-          Width = 161
-          Height = 25
+          Width = 136
+          Height = 22
+          BorderStyle = sbsSingle
           Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100' >>'
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
           TabOrder = 2
           OnClick = btndBAbsPAbstoPdBClick
         end
-        object btndBAbsPdBtoPAbs: TBitBtn
-          Left = 210
+        object STButton19: TSTButton
+          Left = 224
           Top = 88
-          Width = 161
-          Height = 25
+          Width = 136
+          Height = 22
+          BorderStyle = sbsSingle
           Caption = '<< '#1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
           TabOrder = 3
           OnClick = btndBAbsPdBtoPAbsClick
         end
@@ -181,29 +139,47 @@ object fCalculation: TfCalculation
         Left = 0
         Top = 0
         Width = 581
-        Height = 263
+        Height = 268
         Align = alClient
         TabOrder = 0
         object Label3: TLabel
           Left = 48
           Top = 48
-          Width = 65
-          Height = 20
+          Width = 58
+          Height = 19
           Caption = #1063#1072#1089#1090#1086#1090#1072
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label4: TLabel
           Left = 432
           Top = 48
-          Width = 101
-          Height = 20
+          Width = 97
+          Height = 19
           Caption = #1044#1083#1080#1085#1072' '#1074#1086#1083#1085#1099
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label5: TLabel
           Left = 178
           Top = 32
-          Width = 226
-          Height = 20
+          Width = 222
+          Height = 19
           Caption = #1057#1082#1086#1088#1086#1089#1090#1100' '#1089#1074#1077#1090#1072' c=2.998e8 '#1084'/'#1089
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object gbFreqWaveUnits: TGroupBox
           Left = 32
@@ -211,7 +187,13 @@ object fCalculation: TfCalculation
           Width = 89
           Height = 89
           Caption = #1045#1076#1080#1085#1080#1094#1099
-          TabOrder = 4
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
+          TabOrder = 2
           object rbFreqWaveUnitsGHz: TRadioButton
             Left = 8
             Top = 16
@@ -219,6 +201,12 @@ object fCalculation: TfCalculation
             Height = 17
             Caption = #1043#1043#1094
             Checked = True
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -16
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
             TabOrder = 0
             TabStop = True
           end
@@ -228,6 +216,12 @@ object fCalculation: TfCalculation
             Width = 50
             Height = 17
             Caption = #1052#1043#1094
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -16
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
             TabOrder = 1
           end
           object rbFreqWaveUnitsKHz: TRadioButton
@@ -236,6 +230,12 @@ object fCalculation: TfCalculation
             Width = 50
             Height = 17
             Caption = #1050#1043#1094
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -16
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
             TabOrder = 2
           end
           object rbFreqWaveUnitsHz: TRadioButton
@@ -244,6 +244,12 @@ object fCalculation: TfCalculation
             Width = 50
             Height = 17
             Caption = #1043#1094
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -16
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
             TabOrder = 3
           end
         end
@@ -253,7 +259,13 @@ object fCalculation: TfCalculation
           Width = 89
           Height = 89
           Caption = #1045#1076#1080#1085#1080#1094#1099
-          TabOrder = 5
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
+          TabOrder = 3
           object rbFreqWaveUnitsKm: TRadioButton
             Left = 8
             Top = 16
@@ -261,6 +273,12 @@ object fCalculation: TfCalculation
             Height = 17
             Caption = #1082#1084
             Checked = True
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -16
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
             TabOrder = 0
             TabStop = True
           end
@@ -307,22 +325,40 @@ object fCalculation: TfCalculation
           Text = '0'
           OnKeyPress = OnKeyPress
         end
-        object btnFreqWaveFreqtoWave: TBitBtn
+        object btnFreqWaveFreqtoWave: TSTButton
           Left = 232
           Top = 56
-          Width = 129
-          Height = 25
+          Width = 136
+          Height = 22
+          BorderStyle = sbsSingle
           Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100' >>'
-          TabOrder = 2
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+          TabOrder = 4
           OnClick = btnFreqWaveFreqtoWaveClick
         end
-        object btnFreqWaveWaveToFreq: TBitBtn
+        object btnFreqWaveWaveToFreq: TSTButton
           Left = 232
           Top = 88
-          Width = 129
-          Height = 25
+          Width = 136
+          Height = 22
+          BorderStyle = sbsSingle
           Caption = '<< '#1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
-          TabOrder = 3
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+          TabOrder = 5
           OnClick = btnFreqWaveWaveToFreqClick
         end
       end
@@ -335,43 +371,61 @@ object fCalculation: TfCalculation
         Left = 0
         Top = 0
         Width = 581
-        Height = 263
+        Height = 268
         Align = alClient
         Caption = #1056#1072#1089#1095#1077#1090' '#1087#1086#1090#1077#1088#1100' '#1088#1072#1089#1087#1088#1086#1089#1090#1088#1072#1085#1077#1085#1080#1103
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -16
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ParentFont = False
         TabOrder = 0
         object Label6: TLabel
           Left = 40
           Top = 48
-          Width = 93
-          Height = 20
+          Width = 88
+          Height = 19
           Caption = #1056#1072#1089#1089#1090#1086#1103#1085#1080#1077':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label7: TLabel
           Left = 40
           Top = 80
-          Width = 198
-          Height = 20
+          Width = 191
+          Height = 19
           Caption = #1055#1086#1090#1077#1088#1080' '#1088#1072#1089#1087#1088#1086#1089#1090#1088#1072#1085#1077#1085#1080#1103':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label8: TLabel
           Left = 376
           Top = 48
-          Width = 19
-          Height = 20
+          Width = 18
+          Height = 19
           Caption = #1082#1084
         end
         object Label9: TLabel
           Left = 376
           Top = 80
-          Width = 22
-          Height = 20
+          Width = 18
+          Height = 19
           Caption = #1076#1041
         end
         object etSpreadLossDistance: TEdit
           Left = 248
           Top = 40
           Width = 121
-          Height = 28
+          Height = 27
           TabOrder = 0
           Text = '0'
           OnKeyPress = OnKeyPress
@@ -380,26 +434,44 @@ object fCalculation: TfCalculation
           Left = 248
           Top = 72
           Width = 121
-          Height = 28
+          Height = 27
           TabOrder = 1
           Text = '0'
           OnKeyPress = OnKeyPress
         end
-        object btnSpreadLossDistance: TBitBtn
+        object STButton2: TSTButton
           Left = 416
-          Top = 40
-          Width = 100
-          Height = 25
+          Top = 42
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
           Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
           TabOrder = 2
           OnClick = btnSpreadLossDistanceClick
         end
-        object btnSpreadLossSpreadingLoss: TBitBtn
+        object STButton5: TSTButton
           Left = 416
-          Top = 72
-          Width = 100
-          Height = 25
+          Top = 75
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
           Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
           TabOrder = 3
           OnClick = btnSpreadLossSpreadingLossClick
         end
@@ -413,51 +485,87 @@ object fCalculation: TfCalculation
         Left = 0
         Top = 0
         Width = 581
-        Height = 263
+        Height = 268
         Align = alClient
         Caption = #1056#1072#1089#1095#1077#1090' '#1087#1086#1090#1077#1088#1100' '#1088#1072#1089#1087#1088#1086#1089#1090#1088#1072#1085#1077#1085#1080#1103' '#1074' '#1089#1074#1086#1073#1086#1076#1085#1086#1084' '#1087#1088#1086#1089#1090#1088#1072#1085#1089#1090#1074#1077
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -16
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ParentFont = False
         TabOrder = 0
         object Label10: TLabel
           Left = 392
           Top = 48
-          Width = 19
-          Height = 20
+          Width = 18
+          Height = 19
           Caption = #1082#1084
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label11: TLabel
           Left = 40
           Top = 48
-          Width = 93
-          Height = 20
+          Width = 88
+          Height = 19
           Caption = #1056#1072#1089#1089#1090#1086#1103#1085#1080#1077':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label12: TLabel
           Left = 40
           Top = 80
-          Width = 69
-          Height = 20
+          Width = 64
+          Height = 19
           Caption = #1063#1072#1089#1090#1086#1090#1072':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label13: TLabel
           Left = 40
           Top = 208
-          Width = 207
-          Height = 40
+          Width = 203
+          Height = 38
           Caption = #1055#1086#1090#1077#1088#1080' '#1088#1072#1089#1087#1088#1086#1089#1090#1088#1072#1085#1077#1085#1080#1103' '#1074' '#1089#1074#1086#1073#1086#1076#1085#1086#1084' '#1087#1088#1086#1089#1090#1088#1072#1085#1089#1090#1074#1077':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           WordWrap = True
         end
         object Label14: TLabel
           Left = 400
           Top = 224
-          Width = 22
-          Height = 20
+          Width = 18
+          Height = 19
           Caption = #1076#1041
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object etPathLossDistance: TEdit
           Left = 264
           Top = 40
           Width = 121
-          Height = 28
+          Height = 27
           TabOrder = 0
           Text = '20'
           OnKeyPress = OnKeyPress
@@ -466,28 +574,10 @@ object fCalculation: TfCalculation
           Left = 264
           Top = 72
           Width = 121
-          Height = 28
+          Height = 27
           TabOrder = 1
           Text = '0'
           OnKeyPress = OnKeyPress
-        end
-        object btnPathLossDistance: TBitBtn
-          Left = 448
-          Top = 40
-          Width = 100
-          Height = 25
-          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
-          TabOrder = 4
-          OnClick = btnPathLossDistanceClick
-        end
-        object btnPathLOssFrequency: TBitBtn
-          Left = 448
-          Top = 72
-          Width = 100
-          Height = 25
-          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
-          TabOrder = 5
-          OnClick = btnPathLOssFrequencyClick
         end
         object gbPathLossUnits: TGroupBox
           Left = 280
@@ -535,17 +625,62 @@ object fCalculation: TfCalculation
           Left = 272
           Top = 216
           Width = 121
-          Height = 28
+          Height = 27
           TabOrder = 3
           Text = '0'
           OnKeyPress = OnKeyPress
         end
-        object btnPathLossPathLoss: TBitBtn
+        object STButton6: TSTButton
+          Left = 448
+          Top = 40
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
+          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+          TabOrder = 4
+          OnClick = btnPathLossDistanceClick
+        end
+        object STButton7: TSTButton
+          Left = 448
+          Top = 72
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
+          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+          TabOrder = 5
+          OnClick = btnPathLOssFrequencyClick
+        end
+        object STButton8: TSTButton
           Left = 448
           Top = 216
-          Width = 100
-          Height = 25
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
           Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
           TabOrder = 6
           OnClick = btnPathLossPathLossClick
         end
@@ -559,7 +694,7 @@ object fCalculation: TfCalculation
         Left = 0
         Top = 0
         Width = 581
-        Height = 263
+        Height = 268
         Align = alClient
         TabOrder = 0
         object Label15: TLabel
@@ -651,32 +786,59 @@ object fCalculation: TfCalculation
           Text = '200'
           OnKeyPress = OnKeyPress
         end
-        object btnNoiseTempThermalNoise: TBitBtn
+        object STButton10: TSTButton
           Left = 464
-          Top = 74
-          Width = 100
-          Height = 25
+          Top = 117
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
           Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
           TabOrder = 3
-          OnClick = btnNoiseTempThermalNoiseClick
-        end
-        object btnNoiseTempTemperature: TBitBtn
-          Left = 464
-          Top = 109
-          Width = 100
-          Height = 25
-          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
-          TabOrder = 4
           OnClick = btnNoiseTempTemperatureClick
         end
-        object btnNoiseTempBandwidth: TBitBtn
+        object STButton11: TSTButton
           Left = 464
-          Top = 144
-          Width = 100
-          Height = 25
+          Top = 152
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
           Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
-          TabOrder = 5
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+          TabOrder = 4
           OnClick = btnNoiseTempBandwidthClick
+        end
+        object STButton9: TSTButton
+          Left = 464
+          Top = 80
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
+          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+          TabOrder = 5
+          OnClick = btnNoiseTempThermalNoiseClick
         end
       end
     end
@@ -688,30 +850,48 @@ object fCalculation: TfCalculation
         Left = 0
         Top = 0
         Width = 581
-        Height = 263
+        Height = 268
         Align = alClient
         TabOrder = 0
         object Label22: TLabel
           Left = 32
           Top = 32
-          Width = 166
-          Height = 40
+          Width = 160
+          Height = 38
           Caption = #1042#1099#1089#1086#1090#1072' '#1089#1087#1091#1090#1085#1080#1082#1072' '#1085#1072#1076' '#1087#1086#1074#1077#1088#1093#1085#1086#1089#1090#1100#1102' '#1047#1077#1084#1083#1080':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           WordWrap = True
         end
         object Label23: TLabel
           Left = 32
           Top = 88
-          Width = 118
-          Height = 20
+          Width = 116
+          Height = 19
           Caption = #1056#1072#1076#1080#1091#1089' '#1086#1088#1073#1080#1090#1099':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label24: TLabel
           Left = 32
           Top = 144
-          Width = 224
-          Height = 20
+          Width = 219
+          Height = 19
           Caption = #1055#1077#1088#1080#1086#1076' '#1086#1073#1088#1072#1097#1077#1085#1080#1103' '#1089#1087#1091#1090#1085#1080#1082#1072':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object etPeriodStationHeight: TEdit
           Left = 304
@@ -727,8 +907,14 @@ object fCalculation: TfCalculation
           Left = 448
           Top = 24
           Width = 41
-          Height = 28
+          Height = 27
           Enabled = False
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 1
           Text = #1082#1084
         end
@@ -746,8 +932,14 @@ object fCalculation: TfCalculation
           Left = 448
           Top = 80
           Width = 41
-          Height = 28
+          Height = 27
           Enabled = False
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 3
           Text = #1082#1084
         end
@@ -765,8 +957,14 @@ object fCalculation: TfCalculation
           Left = 448
           Top = 136
           Width = 41
-          Height = 28
+          Height = 27
           Enabled = False
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 5
           Text = #1084#1080#1085
         end
@@ -780,45 +978,75 @@ object fCalculation: TfCalculation
         Left = 0
         Top = 0
         Width = 581
-        Height = 263
+        Height = 268
         Align = alClient
         TabOrder = 0
         object Label25: TLabel
           Left = 32
           Top = 64
-          Width = 166
-          Height = 40
+          Width = 159
+          Height = 38
           Caption = #1042#1099#1089#1086#1090#1072' '#1089#1087#1091#1090#1085#1080#1082#1072' '#1085#1072#1076' '#1087#1086#1074#1077#1088#1093#1085#1086#1089#1090#1100#1102' '#1079#1077#1084#1083#1080':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           WordWrap = True
         end
         object Label26: TLabel
           Left = 32
           Top = 120
-          Width = 209
-          Height = 20
+          Width = 203
+          Height = 19
           Caption = #1059#1075#1086#1083' '#1084#1077#1089#1090#1072' '#1089' '#1079#1077#1084#1085#1086#1081' '#1090#1086#1095#1082#1080':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label27: TLabel
           Left = 32
           Top = 160
-          Width = 133
-          Height = 20
+          Width = 132
+          Height = 19
           Caption = #1059#1075#1086#1083' '#1089#1086' '#1089#1087#1091#1090#1085#1080#1082#1072':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label28: TLabel
           Left = 32
           Top = 200
-          Width = 224
-          Height = 20
+          Width = 216
+          Height = 19
           Caption = #1056#1072#1089#1089#1090#1086#1103#1085#1080#1077' '#1076#1086' '#1079#1077#1084#1085#1086#1081' '#1090#1086#1095#1082#1080':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label29: TLabel
-          Left = 440
+          Left = 448
           Top = 24
-          Width = 127
-          Height = 40
+          Width = 117
+          Height = 38
           Alignment = taCenter
           Caption = #1047#1072#1092#1080#1082#1089#1080#1088#1086#1074#1072#1090#1100' '#1087#1077#1088#1077#1084#1077#1085#1085#1091#1102
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           WordWrap = True
         end
         object etAnglesSatelliteHeight: TEdit
@@ -835,8 +1063,14 @@ object fCalculation: TfCalculation
           Left = 408
           Top = 72
           Width = 49
-          Height = 28
+          Height = 27
           Enabled = False
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 1
           Text = #1082#1084
         end
@@ -854,8 +1088,14 @@ object fCalculation: TfCalculation
           Left = 408
           Top = 112
           Width = 49
-          Height = 28
+          Height = 27
           Enabled = False
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 3
           Text = #1075#1088#1072#1076'.'
         end
@@ -873,8 +1113,14 @@ object fCalculation: TfCalculation
           Left = 408
           Top = 152
           Width = 49
-          Height = 28
+          Height = 27
           Enabled = False
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 5
           Text = #1075#1088#1072#1076'.'
         end
@@ -892,8 +1138,14 @@ object fCalculation: TfCalculation
           Left = 408
           Top = 192
           Width = 49
-          Height = 28
+          Height = 27
           Enabled = False
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 7
           Text = #1082#1084
         end
@@ -937,51 +1189,89 @@ object fCalculation: TfCalculation
         Left = 0
         Top = 0
         Width = 581
-        Height = 263
+        Height = 268
         Align = alClient
+        Color = clBtnFace
+        ParentColor = False
         TabOrder = 0
         object Label30: TLabel
           Left = 24
           Top = 139
-          Width = 141
-          Height = 20
+          Width = 136
+          Height = 19
           Caption = #1044#1080#1072#1084#1077#1090#1088' '#1072#1085#1090#1077#1085#1085#1099':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label31: TLabel
           Left = 24
           Top = 174
-          Width = 236
-          Height = 40
+          Width = 222
+          Height = 38
           Caption = #1050#1086#1101#1092#1092#1080#1094#1080#1077#1085#1090' '#1080#1089#1087#1086#1083#1100#1079#1086#1074#1072#1085#1080#1103' '#1087#1086#1074#1077#1088#1093#1085#1086#1089#1090#1080':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           WordWrap = True
         end
         object Label32: TLabel
           Left = 24
           Top = 225
-          Width = 191
-          Height = 20
+          Width = 183
+          Height = 19
           Caption = #1052#1072#1082#1089#1080#1084#1072#1083#1100#1085#1086#1077' '#1091#1089#1080#1083#1077#1085#1080#1077':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label33: TLabel
           Left = 424
           Top = 141
-          Width = 11
-          Height = 20
+          Width = 10
+          Height = 19
           Caption = #1084
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label35: TLabel
           Left = 424
           Top = 224
-          Width = 31
-          Height = 20
+          Width = 27
+          Height = 19
           Caption = #1076#1041#1080
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label37: TLabel
           Left = 24
           Top = 19
-          Width = 69
-          Height = 20
+          Width = 64
+          Height = 19
           Caption = #1063#1072#1089#1090#1086#1090#1072':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object etGMaxDishSize: TEdit
           Left = 296
@@ -999,6 +1289,7 @@ object fCalculation: TfCalculation
           Height = 28
           TabOrder = 3
           Text = '0'
+          OnExit = etGmaxEfficiencyExit
           OnKeyPress = OnKeyPress
         end
         object etGmaxPeakGain: TEdit
@@ -1010,39 +1301,18 @@ object fCalculation: TfCalculation
           Text = '0'
           OnKeyPress = OnKeyPress
         end
-        object btnGMaxDishSize: TBitBtn
-          Left = 464
-          Top = 138
-          Width = 100
-          Height = 25
-          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
-          TabOrder = 6
-          OnClick = btnGMaxDishSizeClick
-        end
-        object btnGmaxEfficiency: TBitBtn
-          Left = 464
-          Top = 181
-          Width = 100
-          Height = 25
-          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
-          TabOrder = 7
-          OnClick = btnGmaxEfficiencyClick
-        end
-        object btnGmaxPeakGain: TBitBtn
-          Left = 464
-          Top = 224
-          Width = 100
-          Height = 25
-          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
-          TabOrder = 8
-          OnClick = btnGmaxPeakGainClick
-        end
         object gbGMaxUnits: TGroupBox
           Left = 312
           Top = 40
           Width = 89
           Height = 89
           Caption = #1045#1076#1080#1085#1080#1094#1099
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 1
           object rbGmaxUnitsGHz: TRadioButton
             Left = 8
@@ -1051,6 +1321,12 @@ object fCalculation: TfCalculation
             Height = 17
             Caption = #1043#1043#1094
             Checked = True
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -16
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
             TabOrder = 0
             TabStop = True
           end
@@ -1060,6 +1336,12 @@ object fCalculation: TfCalculation
             Width = 50
             Height = 17
             Caption = #1052#1043#1094
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -16
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
             TabOrder = 1
           end
           object rbGmaxUnitsKHz: TRadioButton
@@ -1068,6 +1350,12 @@ object fCalculation: TfCalculation
             Width = 50
             Height = 17
             Caption = #1050#1043#1094
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -16
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
             TabOrder = 2
           end
           object rbGmaxUnitsHz: TRadioButton
@@ -1076,17 +1364,14 @@ object fCalculation: TfCalculation
             Width = 50
             Height = 17
             Caption = #1043#1094
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -16
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
             TabOrder = 3
           end
-        end
-        object btnGmaxFrequency: TBitBtn
-          Left = 464
-          Top = 18
-          Width = 100
-          Height = 25
-          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
-          TabOrder = 5
-          OnClick = btnGmaxFrequencyClick
         end
         object etGMaxFrequency: TEdit
           Left = 296
@@ -1096,6 +1381,78 @@ object fCalculation: TfCalculation
           TabOrder = 0
           Text = '0'
           OnKeyPress = OnKeyPress
+        end
+        object STButton1: TSTButton
+          Left = 464
+          Top = 16
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
+          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+          TabOrder = 5
+          OnClick = btnGmaxFrequencyClick
+        end
+        object btnGMaxDishSize: TSTButton
+          Left = 464
+          Top = 144
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
+          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+          TabOrder = 6
+          OnClick = btnGMaxDishSizeClick
+        end
+        object STButton3: TSTButton
+          Left = 464
+          Top = 184
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
+          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+          TabOrder = 7
+          OnClick = btnGmaxEfficiencyClick
+        end
+        object STButton4: TSTButton
+          Left = 464
+          Top = 224
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
+          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+          TabOrder = 8
+          OnClick = btnGmaxPeakGainClick
         end
       end
     end
@@ -1107,46 +1464,76 @@ object fCalculation: TfCalculation
         Left = 0
         Top = 0
         Width = 581
-        Height = 263
+        Height = 268
         Align = alClient
         TabOrder = 0
         object Label34: TLabel
           Left = 24
           Top = 51
-          Width = 143
-          Height = 40
+          Width = 140
+          Height = 38
           Caption = #1052#1072#1082#1089#1080#1084#1072#1083#1100#1085#1086#1077' '#1091#1089#1080#1083#1077#1085#1080#1077' '#1072#1085#1090#1077#1085#1085#1099':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           WordWrap = True
         end
         object Label36: TLabel
           Left = 24
           Top = 102
-          Width = 232
-          Height = 40
+          Width = 222
+          Height = 38
           Caption = #1050#1086#1101#1092#1092#1080#1094#1080#1077#1085#1090' '#1080#1089#1087#1086#1083#1100#1079#1086#1074#1072#1085#1080#1103' '#1087#1086#1074#1077#1088#1093#1085#1086#1089#1090#1080':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           WordWrap = True
         end
         object Label38: TLabel
           Left = 24
           Top = 153
-          Width = 176
-          Height = 40
+          Width = 174
+          Height = 38
           Caption = #1064#1080#1088#1080#1085#1072' '#1076#1080#1072#1075#1088#1072#1084#1084#1099' '#1087#1086' '#1087#1086#1083#1086#1074#1080#1085#1085#1086#1081' '#1084#1086#1097#1085#1086#1089#1090#1080':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           WordWrap = True
         end
         object Label39: TLabel
           Left = 408
           Top = 53
-          Width = 31
-          Height = 20
+          Width = 27
+          Height = 19
           Caption = #1076#1041#1080
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label41: TLabel
           Left = 408
           Top = 152
-          Width = 40
-          Height = 20
+          Width = 38
+          Height = 19
           Caption = #1075#1088#1072#1076'.'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object etTheta3dBPeakGain: TEdit
           Left = 272
@@ -1164,6 +1551,7 @@ object fCalculation: TfCalculation
           Height = 28
           TabOrder = 1
           Text = '0'
+          OnExit = etTheta3dBEfficiencyExit
           OnKeyPress = OnKeyPress
         end
         object etTheta3dBHalfPowerBW: TEdit
@@ -1178,30 +1566,57 @@ object fCalculation: TfCalculation
           Text = '0'
           OnKeyPress = OnKeyPress
         end
-        object btnTheta3dBPeakGain: TBitBtn
+        object btnTheta3dBPeakGain: TSTButton
           Left = 464
-          Top = 42
-          Width = 100
-          Height = 25
+          Top = 48
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
           Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
           TabOrder = 3
           OnClick = btnTheta3dBPeakGainClick
         end
-        object btnTheta3dBEfficiency: TBitBtn
+        object btnTheta3dBEfficiency: TSTButton
           Left = 464
-          Top = 101
-          Width = 100
-          Height = 25
+          Top = 104
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
           Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
           TabOrder = 4
           OnClick = btnTheta3dBEfficiencyClick
         end
-        object btnTheta3dBHalfPowerBW: TBitBtn
+        object btnTheta3dBHalfPowerBW: TSTButton
           Left = 464
-          Top = 152
-          Width = 100
-          Height = 25
+          Top = 160
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
           Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
           TabOrder = 5
           OnClick = btnTheta3dBHalfPowerBWClick
         end
@@ -1215,7 +1630,7 @@ object fCalculation: TfCalculation
         Left = 0
         Top = 0
         Width = 581
-        Height = 263
+        Height = 268
         Align = alClient
         TabOrder = 0
         object Label42: TLabel
@@ -1317,33 +1732,6 @@ object fCalculation: TfCalculation
           Text = '0'
           OnKeyPress = OnKeyPress
         end
-        object btnGRelHalfPowerBW: TBitBtn
-          Left = 456
-          Top = 130
-          Width = 100
-          Height = 25
-          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
-          TabOrder = 5
-          OnClick = btnGRelHalfPowerBWClick
-        end
-        object btnGRelOffaxisAngle: TBitBtn
-          Left = 456
-          Top = 173
-          Width = 100
-          Height = 25
-          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
-          TabOrder = 6
-          OnClick = btnGRelOffaxisAngleClick
-        end
-        object btnGRelRelativeGain: TBitBtn
-          Left = 456
-          Top = 216
-          Width = 100
-          Height = 25
-          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
-          TabOrder = 7
-          OnClick = btnGRelRelativeGainClick
-        end
         object etGRelPeakGain: TEdit
           Left = 248
           Top = 70
@@ -1362,6 +1750,7 @@ object fCalculation: TfCalculation
           ItemIndex = 0
           TabOrder = 0
           Text = #1055#1072#1088#1072#1073#1086#1083#1080#1095#1077#1089#1082#1072#1103
+          OnChange = cbGRelPatternChange
           Items.Strings = (
             #1055#1072#1088#1072#1073#1086#1083#1080#1095#1077#1089#1082#1072#1103
             '29-25log(phi)'
@@ -1373,9 +1762,63 @@ object fCalculation: TfCalculation
           Width = 153
           Height = 28
           Enabled = False
-          TabOrder = 8
+          TabOrder = 5
           Text = '0'
           Visible = False
+        end
+        object btnGRelHalfPowerBW: TSTButton
+          Left = 456
+          Top = 132
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
+          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+          TabOrder = 6
+          OnClick = btnGRelHalfPowerBWClick
+        end
+        object btnGRelOffaxisAngle: TSTButton
+          Left = 456
+          Top = 172
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
+          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+          TabOrder = 7
+          OnClick = btnGRelOffaxisAngleClick
+        end
+        object STButton14: TSTButton
+          Left = 456
+          Top = 212
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
+          Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+          TabOrder = 8
+          OnClick = btnGRelRelativeGainClick
         end
       end
     end
@@ -1387,51 +1830,87 @@ object fCalculation: TfCalculation
         Left = 0
         Top = 0
         Width = 581
-        Height = 263
+        Height = 268
         Align = alClient
         TabOrder = 0
         object Label50: TLabel
           Left = 24
           Top = 51
-          Width = 191
-          Height = 40
+          Width = 182
+          Height = 38
           Caption = #1052#1072#1082#1089#1080#1084#1072#1083#1100#1085#1086#1077' '#1091#1089#1080#1083#1077#1085#1080#1077' '#1072#1085#1090#1077#1085#1085#1099':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           WordWrap = True
         end
         object Label51: TLabel
           Left = 24
           Top = 110
-          Width = 103
-          Height = 20
+          Width = 101
+          Height = 19
           Caption = #1058#1077#1084#1087#1077#1088#1072#1090#1091#1088#1072':'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label52: TLabel
           Left = 24
           Top = 145
-          Width = 208
-          Height = 20
+          Width = 206
+          Height = 19
           Caption = #1044#1086#1073#1088#1086#1090#1085#1086#1089#1090#1100' '#1085#1072' '#1087#1088#1080#1077#1084' G/T:'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label53: TLabel
           Left = 384
           Top = 61
-          Width = 31
-          Height = 20
+          Width = 27
+          Height = 19
           Caption = #1076#1041#1080
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label54: TLabel
           Left = 384
           Top = 144
-          Width = 22
-          Height = 20
+          Width = 18
+          Height = 19
           Caption = #1076#1041
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label55: TLabel
           Left = 392
           Top = 104
-          Width = 10
-          Height = 20
+          Width = 9
+          Height = 19
           Caption = 'K'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
         end
         object Label57: TLabel
           Left = 384
@@ -1473,50 +1952,69 @@ object fCalculation: TfCalculation
           Text = '0'
           OnKeyPress = OnKeyPress
         end
-        object btnGdivTPeakGain: TBitBtn
+        object STButton12: TSTButton
           Left = 464
-          Top = 58
-          Width = 100
-          Height = 25
+          Top = 56
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
           Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
           TabOrder = 3
           OnClick = btnGdivTPeakGainClick
         end
-        object btnGdivTTemperature: TBitBtn
+        object STButton13: TSTButton
           Left = 464
-          Top = 101
-          Width = 100
-          Height = 25
+          Top = 104
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
           Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
           TabOrder = 4
           OnClick = btnGdivTTemperatureClick
         end
-        object btnGdivTGdivT: TBitBtn
+        object STButton15: TSTButton
           Left = 464
           Top = 144
-          Width = 100
-          Height = 25
+          Width = 105
+          Height = 22
+          BorderStyle = sbsSingle
           Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
+          Color = clBtnFace
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Verdana'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
           TabOrder = 5
           OnClick = btnGdivTGdivTClick
         end
       end
     end
   end
-  object BitBtn1: TBitBtn
-    Left = 249
-    Top = 288
-    Width = 90
-    Height = 30
-    Caption = '&'#1042#1099#1093#1086#1076
-    TabOrder = 1
-    Kind = bkClose
-  end
   object MainMenu1: TMainMenu
     Left = 8
-    Top = 264
+    Top = 8
     object Help1: TMenuItem
       Caption = #1055#1086#1084#1086#1097#1100
+      OnClick = Help1Click
     end
   end
 end

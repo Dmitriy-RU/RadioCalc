@@ -5,7 +5,7 @@ interface
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, Buttons, ComCtrls, TeEngine, Series, ExtCtrls,
-  TeeProcs, Chart, ComObj;
+  TeeProcs, Chart, ComObj, STButton;
 
 type
   TfArcOfVisibility = class(TForm)
@@ -34,7 +34,6 @@ type
     Label8: TLabel;
     UpDown6: TUpDown;
     Label9: TLabel;
-    BitBtn1: TBitBtn;
     etLatDegrees: TEdit;
     UpDown7: TUpDown;
     etLatMinutes: TEdit;
@@ -65,11 +64,11 @@ type
     etMinAngleSeconds: TEdit;
     UpDown15: TUpDown;
     Label21: TLabel;
-    BitBtn3: TBitBtn;
     BitBtn2: TBitBtn;
     etArc: TEdit;
     Label22: TLabel;
     Label23: TLabel;
+    STButton1: TSTButton;
     procedure BitBtn1Click(Sender: TObject);
   private
     { Private declarations }

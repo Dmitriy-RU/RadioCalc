@@ -33,10 +33,7 @@ type
     TypeOfPolar: TRadioGroup;
     DateOfCoord: TRadioGroup;
     MainMenu1: TMainMenu;
-    Calc: TMenuItem;
     Hlp: TMenuItem;
-    Calculate1: TMenuItem;
-    Exit1: TMenuItem;
     function  FieldsCheck():boolean;
     function  AnglCalc(i: integer):real;
     procedure RBElClick(Sender: TObject);
@@ -78,7 +75,7 @@ implementation
 
 
 Uses
-    UResult;
+    UResult, Constants;
 
 
 {$R *.dfm}
@@ -1029,7 +1026,7 @@ case CbDNA.ItemIndex of
         end;//j
     end//i
   end;//7
-  //REC. VSAT
+  //REC. VSAT (S.1844)
   8:begin
     for i:=1 to ColElev-1 do
       begin
@@ -1122,11 +1119,9 @@ else
 end;
 
 procedure TfOffaxis.HlpClick(Sender: TObject);
-var
-  TekDir: string;
 begin
-  Tekdir:=ExtractFilePath(Paramstr(0));
-  Application.HelpSystem.ShowContextHelp(1,TekDir+'Help\VneOsEmm.hlp');
+    Application.HelpFile:=ExtractFilePath(Application.ExeName)+SHelpFile;
+    Application.HelpJump('');
 end;
 
 procedure TfOffaxis.Exit1Click(Sender: TObject);

@@ -4,11 +4,10 @@ interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls, Buttons;
+  Dialogs, StdCtrls, Buttons, STButton;
 
 type
   TfArticle22 = class(TForm)
-    BitBtn2: TBitBtn;
     gbArticle22: TGroupBox;
     etArticle22Gmax: TEdit;
     etArticle22Phi: TEdit;
@@ -19,7 +18,19 @@ type
     Label2: TLabel;
     Label3: TLabel;
     Label4: TLabel;
+    cbRanges: TComboBox;
+    Label5: TLabel;
+    cbType1: TComboBox;
+    Label6: TLabel;
+    cbType2: TComboBox;
+    Label7: TLabel;
+    Label8: TLabel;
+    lbConstraints: TListBox;
+    memoAngles: TMemo;
+    STButton1: TSTButton;
     procedure BitBtn1Click(Sender: TObject);
+    procedure BitBtn3Click(Sender: TObject);
+    procedure cbRangesSelect(Sender: TObject);
   private
     { Private declarations }
   public
@@ -33,6 +44,11 @@ implementation
 
 {$R *.dfm}
 Uses Math, Constants;
+
+const
+    dBWto4KHz=' ‰¡ (¬Ú/4  √ˆ)';
+    dBWto40KHz=' ‰¡ (¬Ú/40  √ˆ)';
+    dBW=' ‰¡¬Ú';
 
 procedure TfArticle22.BitBtn1Click(Sender: TObject);
 var
@@ -101,6 +117,94 @@ begin
                         else
                             raise EInvalidArgument.Create(SArticle22Error);
     etArticle22Gain.Text:=FloatToStr(Gphi);
+end;
+
+procedure TfArticle22.BitBtn3Click(Sender: TObject);
+var
+    i : integer;
+begin
+    lbConstraints.Items.Clear;
+    for i:=1 to memoAngles.Lines.Count do
+        case cbRanges.ItemIndex of
+            0 : case cbType1.ItemIndex of
+                    0 : if StrToFloat(memoAngles.Lines[i-1])<3 then
+                            lbConstraints.Items.Add(SArticle22Unknown)
+                        else
+                            if StrToFloat(memoAngles.Lines[i-1])<=7 then
+                                lbConstraints.Items.Add(FloatToStr(RoundTo(56-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBW)
+                            else
+                                if StrToFloat(memoAngles.Lines[i-1])<=9.2 then
+                                    lbConstraints.Items.Add(FloatToStr(35)+dBW)
+                                else
+                                    if StrToFloat(memoAngles.Lines[i-1])<=48 then
+                                        lbConstraints.Items.Add(FloatToStr(RoundTo(59-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBW)
+                                    else
+                                        if StrToFloat(memoAngles.Lines[i-1])<=180 then
+                                            lbConstraints.Items.Add(FloatToStr(17)+dBW)
+                                        else
+                                            lbConstraints.Items.Add(SArticle22Unknown);
+                    1 : if StrToFloat(memoAngles.Lines[i-1])<3 then
+                            lbConstraints.Items.Add(SArticle22Unknown)
+                        else
+                            if StrToFloat(memoAngles.Lines[i-1])<=7 then
+                                lbConstraints.Items.Add(FloatToStr(RoundTo(56-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBW)
+                            else
+                                if StrToFloat(memoAngles.Lines[i-1])<=9.2 then
+                                    lbConstraints.Items.Add(FloatToStr(35)+dBW)
+                                else
+                                    if StrToFloat(memoAngles.Lines[i-1])<=48 then
+                                        lbConstraints.Items.Add(FloatToStr(RoundTo(59-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBW)
+                                    else
+                                        if StrToFloat(memoAngles.Lines[i-1])<=180 then
+                                            lbConstraints.Items.Add(FloatToStr(17)+dBW)
+                                        else
+                                            lbConstraints.Items.Add(SArticle22Unknown);
+                    2 : if StrToFloat(memoAngles.Lines[i-1])<3 then
+                            lbConstraints.Items.Add(SArticle22Unknown)
+                        else
+                            if StrToFloat(memoAngles.Lines[i-1])<=7 then
+                                lbConstraints.Items.Add(FloatToStr(RoundTo(42-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBWto40KHz)
+                            else
+                                if StrToFloat(memoAngles.Lines[i-1])<=9.2 then
+                                    lbConstraints.Items.Add(FloatToStr(21)+dBWto40KHz)
+                                else
+                                    if StrToFloat(memoAngles.Lines[i-1])<=48 then
+                                        lbConstraints.Items.Add(FloatToStr(RoundTo(45-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBWto40KHz)
+                                    else
+                                        if StrToFloat(memoAngles.Lines[i-1])<=180 then
+                                            lbConstraints.Items.Add(FloatToStr(3)+dBWto40KHz)
+                                        else
+                                            lbConstraints.Items.Add(SArticle22Unknown);
+                end;
+            1 : case cbType1.ItemIndex of
+                    0 : if StrToFloat(memoAngles.Lines[i-1])<3 then
+                            lbConstraints.Items.Add(SArticle22Unknown)
+                        else
+                            if StrToFloat(memoAngles.Lines[i-1])<=7 then
+                                lbConstraints.Items.Add(FloatToStr(RoundTo(28-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBWto40KHz)
+                            else
+                                if StrToFloat(memoAngles.Lines[i-1])<=9.2 then
+                                    lbConstraints.Items.Add(FloatToStr(7)+dBWto40KHz)
+                                else
+                                    if StrToFloat(memoAngles.Lines[i-1])<=48 then
+                                        lbConstraints.Items.Add(FloatToStr(RoundTo(31-25*log10(StrToFloat(memoAngles.Lines[i-1])),-2))+dBWto40KHz)
+                                    else
+                                        if StrToFloat(memoAngles.Lines[i-1])<=180 then
+                                            lbConstraints.Items.Add(FloatToStr(-1)+dBWto40KHz)
+                                        else
+                                            lbConstraints.Items.Add(SArticle22Unknown);
+                end;
+        end;
+end;
+
+procedure TfArticle22.cbRangesSelect(Sender: TObject);
+begin
+    cbType1.Visible:=false;
+    cbType2.Visible:=false;
+    case cbRanges.ItemIndex of
+        0 : cbType1.Visible:=true;
+        1 : cbType2.Visible:=true;
+    end;
 end;
 
 end.

@@ -4,7 +4,8 @@ interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, DB, ADODB, Grids, DBGrids, StdCtrls, Buttons, DBCtrls,ComObj;
+  Dialogs, DB, ADODB, Grids, DBGrids, StdCtrls, Buttons, DBCtrls,ComObj,
+  STButton;
 
 type
   TfArticle21 = class(TForm)
@@ -19,17 +20,14 @@ type
     Label94: TLabel;
     etTransmitPower: TEdit;
     etPeakGain: TEdit;
-    BitBtn1: TBitBtn;
     Label1: TLabel;
     Label2: TLabel;
     etFreqMax: TEdit;
     gbService: TGroupBox;
     Label4: TLabel;
-    gbPattern: TComboBox;
     rbOffAxisGain: TRadioButton;
     rbGlobalBeam: TRadioButton;
     dbgrAngles: TDBGrid;
-    BitBtn2: TBitBtn;
     acConnection: TADOConnection;
     aqService: TADOQuery;
     dsService: TDataSource;
@@ -43,6 +41,11 @@ type
     aqTblSrv: TADOQuery;
     dsTblSrv: TDataSource;
     aqCalc: TADOQuery;
+    etSatHeight: TEdit;
+    Label3: TLabel;
+    Label5: TLabel;
+    aqAnglesoffaxis_angle: TFloatField;
+    STButton1: TSTButton;
     procedure rbGlobalBeamClick(Sender: TObject);
     procedure rbOffAxisGainClick(Sender: TObject);
     procedure etFreqMinExit(Sender: TObject);
@@ -52,6 +55,8 @@ type
     procedure BitBtn2Click(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
+    procedure aqAnglesCalcFields(DataSet: TDataSet);
+    procedure etSatHeightExit(Sender: TObject);
   private
     { Private declarations }
   public
@@ -141,9 +146,8 @@ procedure TfArticle21.BitBtn2Click(Sender: TObject);
 var
     Excel,DBook,Sheet : variant;
     i,j : integer;
-    DdivL,Gmax,G1,G : double;
-    Fi,Fim,Fir,EAng : double;
-    PathLoss : double;
+    Gmax,Pmax,H,D,G : double;
+    EAng,Fi : double;
     cur_freq_min,cur_freq_max : double;
     cur_comments : string;
 begin
@@ -159,36 +163,20 @@ begin
     aqCalc.Active:=true;
 
     Gmax:=StrToFloat(etPeakGain.Text);
-    DdivL:=Power(10,(Gmax-7.7)/20);
-    G1:=min(Gmax,-1+15*log10(DdivL));
-    Fim:=20*sqrt(Gmax-G1)/DdivL;
-    Fir:=15.85*Power(DdivL,-0.6);
+    Pmax:=StrToFloat(etTransmitPower.Text);
+    H:=StrToFloat(etSatHeight.Text);
     aqCalc.First;
     while not aqCalc.Eof do
       begin
         EAng:=aqCalc.FieldByName('limit_angle').AsFloat;
-        Fi:=arcsin(Re*sin(EAng*pi/180+pi/2)/Ro)*180/pi;
+        Fi:=arcsin(Re*sin(EAng*pi/180+pi/2)/(Re+H))*180/pi;
+        D:=sqrt(sqr(Re)+sqr(Re+H)-2*(Re+H)*Re*cos((90-Fi-EAng)*pi/180));
         if rbGlobalBeam.Checked then
-          begin
-            if  (Fi<=Fim) and (Fi>=0) then
-                G:=Gmax-0.0025*sqr(DdivL*Fi)
-            else
-                if Fi<=Fir then
-                    G:=G1
-                else
-                    if Fi<=36.3 then
-                        G:=29-25*log10(Fi)
-                    else
-                        if Fi<=180 then
-                            G:=-10
-                        else
-                            raise EInvalidArgument.Create(SGRelError);
-          end
+            G:=Pmax+Gmax-10*log10(4*pi*sqr(1000*D))
         else
-            G:=aqAngles.Lookup('limit_angle',aqCalc.FieldByName('limit_angle').AsString,'Gain');
-        PathLoss:=20*log10(4*pi*sqrt(sqr(Ro)+sqr(Re)-2*Ro*Re*cos(pi/2-EAng*pi/180-Fi)));
+            G:=Pmax+aqAngles.Lookup('limit_angle',aqCalc.FieldByName('limit_angle').AsString,'Gain')-10*log10(4*pi*sqr(1000*D));
         aqCalc.Edit;
-        aqCalc.FieldByName('NewGain').AsFloat:=StrToFloat(etTransmitPower.Text)+StrToFloat(etPeakGain.Text)+G+PathLoss;
+        aqCalc.FieldByName('NewGain').AsFloat:=G;
         aqCalc.FieldByName('Exceeding').AsFloat:=aqCalc.FieldByName('NewGain').AsFloat-aqCalc.FieldByName('Limit').AsFloat;
         aqCalc.Post;
         aqCalc.Next;
@@ -201,7 +189,7 @@ begin
     Sheet.Cells[1,1]:=dbcbService.Text;
     Sheet.Range['A1'].Font.Size:=16;
     Sheet.Range['A1'].Font.Underline:=true;
-    Sheet.Range['A1'].Font.Bold:=true;    
+    Sheet.Range['A1'].Font.Bold:=true;
     j:=2;
     cur_freq_min:=StrToFloat(etFreqMin.Text);
     cur_freq_max:=StrToFloat(etFreqMin.Text);
@@ -282,6 +270,16 @@ begin
     aqService.Close;
     aqTblSrv.Close;
     acConnection.Close;
+end;
+
+procedure TfArticle21.aqAnglesCalcFields(DataSet: TDataSet);
+begin
+    DataSet.FieldByName('offaxis_angle').AsFloat:=RoundTo(arcsin(Re*sin(DataSet.FieldByName('limit_angle').AsFloat*pi/180+pi/2)/(Re+StrToFloat(etSatHeight.Text)))*180/pi,-2);
+end;
+
+procedure TfArticle21.etSatHeightExit(Sender: TObject);
+begin
+    UpdateAnglesGrid;
 end;
 
 end.

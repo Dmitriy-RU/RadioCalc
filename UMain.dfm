@@ -1,11 +1,12 @@
 object fOffaxis: TfOffaxis
-  Left = 60
-  Top = 121
-  Width = 924
-  Height = 393
+  Left = 54
+  Top = 25
   HelpContext = 1
+  BorderStyle = bsDialog
   Caption = #1056#1072#1089#1095#1077#1090' '#1074#1085#1077#1086#1089#1077#1074#1086#1075#1086' '#1091#1089#1080#1083#1077#1085#1080#1103' '#1079#1077#1084#1085#1099#1093' '#1089#1090#1072#1085#1094#1080#1081' '#1074' '#1085#1072#1087#1088#1072#1074#1083#1077#1085#1080#1080' '#1085#1072' '#1043#1057#1054
-  Color = 14155735
+  ClientHeight = 339
+  ClientWidth = 916
+  Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
@@ -14,6 +15,7 @@ object fOffaxis: TfOffaxis
   KeyPreview = True
   Menu = MainMenu1
   OldCreateOrder = False
+  Position = poScreenCenter
   OnCreate = FormCreate
   PixelsPerInch = 96
   TextHeight = 20
@@ -179,7 +181,7 @@ object fOffaxis: TfOffaxis
         '32-25*Lg(f) '
         'Rec. S.731-1 '
         'Rec. BO.1213'
-        'Rec. XP-VSAT')
+        'Rec. S.1844')
     end
     object RadioGroupEathStation: TRadioGroup
       Left = 8
@@ -243,18 +245,6 @@ object fOffaxis: TfOffaxis
   object MainMenu1: TMainMenu
     Left = 40
     Top = 296
-    object Calc: TMenuItem
-      Caption = 'File'
-      object Calculate1: TMenuItem
-        Caption = 'Calculate'
-        ShortCut = 120
-        OnClick = Button1Click
-      end
-      object Exit1: TMenuItem
-        Caption = 'Exit'
-        OnClick = Exit1Click
-      end
-    end
     object Hlp: TMenuItem
       Caption = 'Help'
       OnClick = HlpClick

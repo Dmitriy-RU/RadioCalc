@@ -4,7 +4,7 @@ interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls, Buttons;
+  Dialogs, StdCtrls, Buttons, STButton;
 
 type
   TfCdivNplusI = class(TForm)
@@ -21,12 +21,11 @@ type
     etCdivNplusIIdivN: TEdit;
     etCdivNplusICdivI: TEdit;
     etCdivNplusICdivNplusI: TEdit;
-    BitBtn28: TBitBtn;
     BitBtn33: TBitBtn;
     etCdivNplusICdivN: TEdit;
     rbCdivNplusICdivN: TRadioButton;
     rbCdivNplusIIdivN: TRadioButton;
-    BitBtn1: TBitBtn;
+    STButton5: TSTButton;
     procedure BitBtn28Click(Sender: TObject);
     procedure BitBtn33Click(Sender: TObject);
     procedure etCdivNplusIIdivNExit(Sender: TObject);

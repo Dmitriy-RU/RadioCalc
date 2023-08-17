@@ -4,7 +4,7 @@ interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls, Buttons;
+  Dialogs, StdCtrls, Buttons, STButton;
 
 type
   TfCdivN = class(TForm)
@@ -12,7 +12,6 @@ type
     lCdivNFrequencyUnit: TLabel;
     Label57: TLabel;
     etCdivNFrequency: TEdit;
-    BitBtn27: TBitBtn;
     gbCdivNTransmitter: TGroupBox;
     Label58: TLabel;
     Label59: TLabel;
@@ -24,9 +23,7 @@ type
     Label79: TLabel;
     etCdivNTransmitPower: TEdit;
     etCdivNTransmitPeakGain: TEdit;
-    BitBtn32: TBitBtn;
     etCdivNTransmitRelativeGain: TEdit;
-    BitBtn31: TBitBtn;
     etCdivNTransmitEIRP: TEdit;
     gbCdivNPath: TGroupBox;
     Label60: TLabel;
@@ -34,7 +31,6 @@ type
     Label68: TLabel;
     Label69: TLabel;
     etCdivNFreeSpacePathLoss: TEdit;
-    BitBtn29: TBitBtn;
     etCdivNOtherLosses: TEdit;
     gbCdivNReceiver: TGroupBox;
     Label62: TLabel;
@@ -42,9 +38,7 @@ type
     Label70: TLabel;
     Label71: TLabel;
     etCdivNReceivePeakGain: TEdit;
-    BitBtn30: TBitBtn;
     etCdivNReceiveRelativeGain: TEdit;
-    BitBtn34: TBitBtn;
     gbCdivNLink: TGroupBox;
     Label64: TLabel;
     Label65: TLabel;
@@ -54,13 +48,19 @@ type
     Label75: TLabel;
     etCdivNReceivePowerC: TEdit;
     etCdivNNoiseN: TEdit;
-    BitBtn35: TBitBtn;
     etCdivNCdivN: TEdit;
-    BitBtn1: TBitBtn;
     lInterferingSignalI: TLabel;
     lCdivI: TLabel;
     etCdivNInterferingSignalI: TEdit;
     etCdivNCdivI: TEdit;
+    BitBtn1: TBitBtn;
+    STButton1: TSTButton;
+    STButton2: TSTButton;
+    STButton3: TSTButton;
+    STButton4: TSTButton;
+    STButton5: TSTButton;
+    STButton6: TSTButton;
+    STButton7: TSTButton;
     procedure BitBtn27Click(Sender: TObject);
     procedure BitBtn32Click(Sender: TObject);
     procedure BitBtn31Click(Sender: TObject);
@@ -104,7 +104,7 @@ begin
     fCalculation.Caption:=SFreqWaveTitle;
     fCalculation.pcCalculation.ActivePage:=fCalculation.tsFreqWave;
     fCalculation.etFreqWaveFrequency.Text:=etCdivNFrequency.Text;
-    fCalculation.btnFreqWaveFreqtoWave.Click;
+    fCalculation.btnFreqWaveFreqtoWave.OnClick(Self);
     fCalculation.rbFreqWaveUnitsMHz.Checked:=true;
     fCalculation.gbFreqWaveUnits.Enabled:=false;
     fCalculation.ShowModal;
@@ -122,7 +122,7 @@ begin
     fCalculation.rbGmaxUnitsMHz.Checked:=true;
     fCalculation.etGmaxPeakGain.Text:=etCdivNTransmitPeakGain.Text;
     fCalculation.etGmaxEfficiency.Text:=FloatToStr(TransmitEfficiency);
-    fCalculation.btnGMaxDishSize.Click;
+    fCalculation.btnGMaxDishSize.OnClick(Self);
     fCalculation.etGMaxFrequency.Enabled:=false;
     fCalculation.gbGMaxUnits.Enabled:=false;
     fCalculation.Caption:=SGMaxTitle;
@@ -142,13 +142,13 @@ procedure TfCdivN.BitBtn31Click(Sender: TObject);
 begin
     fCalculation.etTheta3dBPeakGain.Text:=etCdivNTransmitPeakGain.Text;
     fCalculation.etTheta3dBEfficiency.Text:=FloatToStr(TransmitEfficiency);
-    fCalculation.btnTheta3dBHalfPowerBW.Click;
+    fCalculation.btnTheta3dBHalfPowerBW.OnClick(Self);
     fCalculation.etGRelHalfPowerBW.Text:=fCalculation.etTheta3dBHalfPowerBW.Text;
     fCalculation.etGRelPeakGain.Text:=etCdivNTransmitPeakGain.Text;
     fCalculation.etGRelEfficiency.Text:=FloatToStr(TransmitEfficiency);
     fCalculation.etGRelRelativeGain.Text:=etCdivNTransmitRelativeGain.Text;
-    fCalculation.etGRelHalfPowerBW.Enabled:=false;
-    fCalculation.btnGRelOffaxisAngle.Click;
+    fCalculation.btnGRelOffaxisAngle.OnClick(Self);
+//  fCalculation.etGRelHalfPowerBW.Enabled:=false;
     fCalculation.Caption:=SGRelTitle;
     fCalculation.pcCalculation.ActivePage:=fCalculation.tsGRel;
     fCalculation.ShowModal;
@@ -157,7 +157,7 @@ begin
         etCdivNTransmitRelativeGain.Text:=fCalculation.etGRelRelativeGain.Text;
         etCdivNTransmitRelativeGainExit(Sender);
       end;
-    fCalculation.etGRelHalfPowerBW.Enabled:=true;
+//  fCalculation.etGRelHalfPowerBW.Enabled:=true;
 end;
 
 procedure TfCdivN.BitBtn29Click(Sender: TObject);
@@ -186,7 +186,7 @@ begin
     fCalculation.rbGmaxUnitsMHz.Checked:=true;
     fCalculation.etGmaxPeakGain.Text:=etCdivNReceivePeakGain.Text;
     fCalculation.etGmaxEfficiency.Text:=FloatToStr(ReceiveEfficiency);
-    fCalculation.btnGMaxDishSize.Click;
+    fCalculation.btnGMaxDishSize.OnClick(Self);
     fCalculation.etGMaxFrequency.Enabled:=false;
     fCalculation.gbGMaxUnits.Enabled:=false;
     fCalculation.Caption:=SGMaxTitle;
@@ -206,13 +206,13 @@ procedure TfCdivN.BitBtn34Click(Sender: TObject);
 begin
     fCalculation.etTheta3dBPeakGain.Text:=etCdivNReceivePeakGain.Text;
     fCalculation.etTheta3dBEfficiency.Text:=FloatToStr(ReceiveEfficiency);
-    fCalculation.btnTheta3dBHalfPowerBW.Click;
+    fCalculation.btnTheta3dBHalfPowerBW.OnClick(Self);
     fCalculation.etGRelHalfPowerBW.Text:=fCalculation.etTheta3dBHalfPowerBW.Text;
     fCalculation.etGRelPeakGain.Text:=etCdivNReceivePeakGain.Text;
     fCalculation.etGRelEfficiency.Text:=FloatToStr(ReceiveEfficiency);
     fCalculation.etGRelRelativeGain.Text:=etCdivNReceiveRelativeGain.Text;
     fCalculation.etGRelHalfPowerBW.Enabled:=false;
-    fCalculation.btnGRelOffaxisAngle.Click;
+    fCalculation.btnGRelOffaxisAngle.OnClick(Self);
     fCalculation.Caption:=SGRelTitle;
     fCalculation.pcCalculation.ActivePage:=fCalculation.tsGRel;
     fCalculation.ShowModal;
@@ -242,6 +242,9 @@ procedure TfCdivN.etCdivNFrequencyExit(Sender: TObject);
 begin
     fCalculation.etGMaxFrequency.Text:=etCdivNFrequency.Text;
 
+    fCalculation.etFreqWaveFrequency.Text:=etCdivNFrequency.Text;
+    fCalculation.btnFreqWaveFreqtoWave.OnClick(Self);
+
     fCalculation.etGmaxEfficiency.Text:=FloatToStr(TransmitEfficiency);
     fCalculation.btnGmaxPeakGainClick(Sender);
     etCdivNTransmitPeakGain.Text:=fCalculation.etGmaxPeakGain.Text;
@@ -260,20 +263,31 @@ end;
 
 procedure TfCdivN.FormCreate(Sender: TObject);
 begin
-    TransmitEfficiency:=1;
-    ReceiveEfficiency:=1;
+    TransmitEfficiency:=TxEfficiency;
+    ReceiveEfficiency:=RxEfficiency;
 end;
 
 procedure TfCdivN.etCdivNTransmitPeakGainExit(Sender: TObject);
 begin
     etCdivNTransmitEIRP.Text:=FloatToStr(StrToFloat(etCdivNTransmitPower.Text)+StrToFloat(etCdivNTransmitPeakGain.Text)+StrToFloat(etCdivNTransmitRelativeGain.Text));
     etCdivNTransmitEIRPExit(Sender);
+
+    fCalculation.etGmaxFrequency.Text:=etCdivNFrequency.Text;
+    fCalculation.rbGmaxUnitsMHz.Checked:=true;
+    fCalculation.etGmaxPeakGain.Text:=etCdivNTransmitPeakGain.Text;
+    fCalculation.etGmaxEfficiency.Text:=FloatToStr(TransmitEfficiency);
+    fCalculation.btnGMaxDishSize.OnClick(Self);
 end;
 
 procedure TfCdivN.etCdivNReceivePeakGainExit(Sender: TObject);
 begin
     etCdivNReceivePowerC.Text:=FloatToStr(StrToFloat(etCdivNTransmitEIRP.Text)-StrToFloat(etCdivNFreeSpacePathLoss.Text)-StrToFloat(etCdivNOtherLosses.Text)+StrToFloat(etCdivNReceivePeakGain.Text)+StrToFloat(etCdivNReceiveRelativeGain.Text));
     etCdivNReceivePowerCExit(Sender);
+    fCalculation.etGmaxFrequency.Text:=etCdivNFrequency.Text;
+    fCalculation.rbGmaxUnitsMHz.Checked:=true;
+    fCalculation.etGmaxPeakGain.Text:=etCdivNReceivePeakGain.Text;
+    fCalculation.etGmaxEfficiency.Text:=FloatToStr(ReceiveEfficiency);
+    fCalculation.btnGMaxDishSize.OnClick(Self);
 end;
 
 procedure TfCdivN.etCdivNTransmitPowerExit(Sender: TObject);
@@ -286,6 +300,15 @@ procedure TfCdivN.etCdivNTransmitRelativeGainExit(Sender: TObject);
 begin
     etCdivNTransmitEIRP.Text:=FloatToStr(StrToFloat(etCdivNTransmitPower.Text)+StrToFloat(etCdivNTransmitPeakGain.Text)+StrToFloat(etCdivNTransmitRelativeGain.Text));
     etCdivNTransmitEIRPExit(Sender);
+
+    fCalculation.etTheta3dBPeakGain.Text:=etCdivNTransmitPeakGain.Text;
+    fCalculation.etTheta3dBEfficiency.Text:=FloatToStr(TransmitEfficiency);
+    fCalculation.btnTheta3dBHalfPowerBW.OnClick(Self);
+    fCalculation.etGRelHalfPowerBW.Text:=fCalculation.etTheta3dBHalfPowerBW.Text;
+    fCalculation.etGRelPeakGain.Text:=etCdivNTransmitPeakGain.Text;
+    fCalculation.etGRelEfficiency.Text:=FloatToStr(TransmitEfficiency);
+    fCalculation.etGRelRelativeGain.Text:=etCdivNTransmitRelativeGain.Text;
+    fCalculation.btnGRelOffaxisAngle.OnClick(Self);
 end;
 
 procedure TfCdivN.etCdivNTransmitEIRPExit(Sender: TObject);
@@ -305,6 +328,11 @@ procedure TfCdivN.etCdivNFreeSpacePathLossExit(Sender: TObject);
 begin
     etCdivNReceivePowerC.Text:=FloatToStr(StrToFloat(etCdivNTransmitEIRP.Text)-StrToFloat(etCdivNFreeSpacePathLoss.Text)-StrToFloat(etCdivNOtherLosses.Text)+StrToFloat(etCdivNReceivePeakGain.Text)+StrToFloat(etCdivNReceiveRelativeGain.Text));
     etCdivNReceivePowerCExit(Sender);
+    fCalculation.etPathLossFrequency.Text:=etCdivNFrequency.Text;
+    fCalculation.rbPathLossUnitsMHz.Checked:=true;
+    fCalculation.etPathLossFrequency.Enabled:=false;
+    fCalculation.etPathLossPathLoss.Text:=etCdivNFreeSpacePathLoss.Text;
+    fCalculation.btnPathLossDistanceClick(Sender);
 end;
 
 procedure TfCdivN.etCdivNOtherLossesExit(Sender: TObject);
@@ -317,6 +345,15 @@ procedure TfCdivN.etCdivNReceiveRelativeGainExit(Sender: TObject);
 begin
     etCdivNReceivePowerC.Text:=FloatToStr(StrToFloat(etCdivNTransmitEIRP.Text)-StrToFloat(etCdivNFreeSpacePathLoss.Text)-StrToFloat(etCdivNOtherLosses.Text)+StrToFloat(etCdivNReceivePeakGain.Text)+StrToFloat(etCdivNReceiveRelativeGain.Text));
     etCdivNReceivePowerCExit(Sender);
+    fCalculation.etTheta3dBPeakGain.Text:=etCdivNReceivePeakGain.Text;
+    fCalculation.etTheta3dBEfficiency.Text:=FloatToStr(ReceiveEfficiency);
+    fCalculation.btnTheta3dBHalfPowerBW.OnClick(Self);
+    fCalculation.etGRelHalfPowerBW.Text:=fCalculation.etTheta3dBHalfPowerBW.Text;
+    fCalculation.etGRelPeakGain.Text:=etCdivNReceivePeakGain.Text;
+    fCalculation.etGRelEfficiency.Text:=FloatToStr(ReceiveEfficiency);
+    fCalculation.etGRelRelativeGain.Text:=etCdivNReceiveRelativeGain.Text;
+    fCalculation.etGRelHalfPowerBW.Enabled:=false;
+    fCalculation.btnGRelOffaxisAngle.OnClick(Self);
 end;
 
 procedure TfCdivN.etCdivNNoiseNExit(Sender: TObject);

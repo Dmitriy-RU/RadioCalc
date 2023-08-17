@@ -15,7 +15,8 @@ uses
   ArcOfVisibility in 'ArcOfVisibility.pas' {fArcOfVisibility},
   AzimuthElevationAngle in 'AzimuthElevationAngle.pas' {fAzimuthElevationAngle},
   Article21 in 'Article21.pas' {fArticle21},
-  Rec524_9 in 'Rec524_9.pas' {fRec524_9};
+  Rec524_9 in 'Rec524_9.pas' {fRec524_9},
+  STButton in 'STButton.pas';
 
 {$R *.res}
 

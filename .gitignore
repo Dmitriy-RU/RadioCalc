@@ -10,3 +10,7 @@
 /Data/result.MDB
 *.ico
 ~*
+/Help_Kazsat_34/
+*.exe
+*.GID
+*.hlp

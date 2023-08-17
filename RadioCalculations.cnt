@@ -1,0 +1,46 @@
+:TITLE Title of this help project
+:BASE RadioCalculations.hlp
+1 Введение
+2 О программе=Welcometopic@RadioCalculations.hlp
+2 Аннотация=Аннотация@RadioCalculations.hlp
+2 СОДЕРЖАНИЕ=Содержание@RadioCalculations.hlp
+2 Обозначения и сокращения=ОбозначенияИСокращения@RadioCalculations.hlp
+1 Порядок работы с программой
+2 Назначение и общие сведения=НазначениеИОбщиеСведения@RadioCalculations.hlp
+2 Порядок установки=ПорядокУстановки@RadioCalculations.hlp
+2 Экранные формы
+3 Главная форма=ГлавнаяФорма@RadioCalculations.hlp
+3 Форма вспомогательные расчеты
+4 Форма вспомогательные расчеты=ФормаВспомогательныеВасчеты@RadioCalculations.hlp
+4 Децибелы=Децибелы@RadioCalculations.hlp
+4 Коэффициент усиления антенны=КоэффициентУсиленияАнтенны@RadioCalculations.hlp
+4 Расчет потерь в свободном пространстве=РасчетПотерьВСвободномПростр@RadioCalculations.hlp
+4 Перевод длины волны в частоту и обратно=ПереводДлиныВолныВЧастоту@RadioCalculations.hlp
+4 Расчет добротности на прием=РасчетДобротностиНаПрием@RadioCalculations.hlp
+4 Расчет полуширины диаграммы направленности по половинной мощности=РасчетПолушириныДиаграммыНа@RadioCalculations.hlp
+4 Расчет шумовой температуры=РасчетШумовойТемпературы@RadioCalculations.hlp
+4 Расчет потерь распространения=РасчетПотерьРаспространения@RadioCalculations.hlp
+4 Расчет периода обращения спутника=РасчетПериодаОбращенияСпутн@RadioCalculations.hlp
+4 Расчет угла видимости со спутника и земной точки=РасчетУглаВидимостиСоСпутн@RadioCalculations.hlp
+4 Расчет бюджета радиолинии=РасчетБюджетаРадиолинии@RadioCalculations.hlp
+4 Расчет отношения сигнал/(шум+помеха)=РасчетОтношенияСигналШумПомеха@RadioCalculations.hlp
+4 Расчет ППМ=РасчетППМ@RadioCalculations.hlp
+2 Расчет азимута и угла места КС=РасчетАзимутаИУгламестаКС@RadioCalculations.hlp
+3 Расчет дуги видимости ГСО=РасчетДугиВидимостиГСО@RadioCalculations.hlp
+3 Расчет внеосевого усиления антенны
+4 Расчет внеосевого усиления антенны=РасчетВнеосевогоУсилени@RadioCalculations.hlp
+4 Методики внеосевого усиления
+5 Методики внеосевого усиления=МетодикиВнеосевогоУсиления@RadioCalculations.hlp
+5 Ap. 7=Ap.7@RadioCalculations.hlp
+5 Ap. 8=Ap.8@RadioCalculations.hlp
+5 REC. S.465-5=REC.S.465-5@RadioCalculations.hlp
+5 REC. S.580-6=REC.S.580-6@RadioCalculations.hlp
+5 29-25*lg(f)=29-25lg(f)@RadioCalculations.hlp
+5 32-25*lg(f)=32-25lg(f)@RadioCalculations.hlp
+5 REC. S.731-1=REC.S.731-1@RadioCalculations.hlp
+5 REC. BO.1213=REC.BO.1213@RadioCalculations.hlp
+5 REC. VSAT=REC.VSAT@RadioCalculations.hlp
+5 Варианты расчета угла разноса=РасчетУглаРазноса@RadioCalculations.hlp
+2 Расчет пределов ЭППМ по статье 21=РасчетПределовЭППМпоСт21@RadioCalculations.hlp
+3 Расчет пределов ЭИИМ по статье 22=РасчетПределовЭИИМпоСт22@RadioCalculations.hlp
+3 Расчет пределов ЭИИМ по рекомендации S.524-9=РасчетПределовЭИИМпо_S_524_9@RadioCalculations.hlp
