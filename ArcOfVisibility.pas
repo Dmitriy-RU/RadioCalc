@@ -112,7 +112,7 @@ begin
     Long1:=Long-arccos((sqr(Ro)+sqr(Re)-sqr(D))/(2*Re*Ro*cos(Lat*pi/180)))*180/pi;
     Long1:=Long1-360*(Trunc(Long1/180));
 
-    etArc.Text:=FloatToStr(RoundTo(Long1,-2))+'-'+FloatToStr(RoundTo(Long2,-2));
+    etArc.Text:=FloatToStr(RoundTo(Long1,-2))+'...'+FloatToStr(RoundTo(Long2,-2));
 end;
 
 end.

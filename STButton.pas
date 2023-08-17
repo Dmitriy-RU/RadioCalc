@@ -23,6 +23,7 @@ implementation
 procedure TSTButton.CMMouseEnter(var AMsg: TMessage);
 begin
     Color:=clActiveCaption;
+    Font.Color:=clInactiveCaption;
     if Assigned(FOnMouseEnter) then
         FOnMouseEnter(Self);
 end;
@@ -30,6 +31,7 @@ end;
 procedure TSTButton.CMMouseLeave(var AMsg: TMessage);
 begin
     Color:=clBtnFace;
+    Font.Color:=clWindowText;
     if Assigned(FOnMouseLeave) then
         FOnMouseLeave(Self);
 end;

@@ -4,7 +4,7 @@ interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls, Math, ExtCtrls, ComCtrls, Menus;//, UResult;
+  Dialogs, StdCtrls, Math, ExtCtrls, ComCtrls, Menus, STButton;//, UResult;
 
 type
   TfOffaxis = class(TForm)
@@ -34,6 +34,7 @@ type
     DateOfCoord: TRadioGroup;
     MainMenu1: TMainMenu;
     Hlp: TMenuItem;
+    STButton1: TSTButton;
     function  FieldsCheck():boolean;
     function  AnglCalc(i: integer):real;
     procedure RBElClick(Sender: TObject);
@@ -1095,8 +1096,8 @@ procedure TfOffaxis.FormCreate(Sender: TObject);
 var
   TekDir: string;
 begin
-  Tekdir:=ExtractFilePath(Paramstr(0));
-  Application.HelpFile:=TekDir+'VneOsEmm.hlp';
+//  Tekdir:=ExtractFilePath(Paramstr(0));
+//  Application.HelpFile:=TekDir+'VneOsEmm.hlp';
 //  Application.HelpSystem.ShowContextHelp(1,TekDir+'Help\VneOsEmm.hlp');
 
 end;

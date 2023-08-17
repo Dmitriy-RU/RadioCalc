@@ -4,7 +4,8 @@ interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls, Buttons, Menus, ExtCtrls, ImgList, STButton;
+  Dialogs, StdCtrls, Buttons, Menus, ExtCtrls, ImgList, STButton, RxCombos,
+  Mask, RXSpin,Math;
 
 type
   TfMain = class(TForm)
@@ -31,6 +32,20 @@ type
     Panel6: TPanel;
     Panel7: TPanel;
     Panel8: TPanel;
+    BitBtn1: TBitBtn;
+    BitBtn2: TBitBtn;
+    BitBtn3: TBitBtn;
+    BitBtn4: TBitBtn;
+    BitBtn5: TBitBtn;
+    BitBtn6: TBitBtn;
+    BitBtn7: TBitBtn;
+    Label2: TLabel;
+    Label3: TLabel;
+    Label4: TLabel;
+    Label5: TLabel;
+    Label6: TLabel;
+    Label7: TLabel;
+    Label1: TLabel;
     procedure btnOffAxisGainClick(Sender: TObject);
     procedure btnArt22Click(Sender: TObject);
     procedure btnCalculatorClick(Sender: TObject);
@@ -40,6 +55,7 @@ type
     procedure BitBtn1Click(Sender: TObject);
     procedure N2Click(Sender: TObject);
     procedure N3Click(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
   private
     { Private declarations }
   public
@@ -100,6 +116,11 @@ procedure TfMain.N3Click(Sender: TObject);
 begin
     Application.HelpFile:=ExtractFilePath(Application.ExeName)+SHelpFile;
     Application.HelpJump('');
+end;
+
+procedure TfMain.FormCreate(Sender: TObject);
+begin
+    Application.HelpFile:=ExtractFilePath(Application.ExeName)+SHelpFile;
 end;
 
 end.

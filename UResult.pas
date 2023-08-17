@@ -4,7 +4,7 @@ interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, Grids, Buttons, StdCtrls, ComObj, Math, Menus;
+  Dialogs, Grids, Buttons, StdCtrls, ComObj, Math, Menus, STButton;
 
 type
   TFResultForm = class(TForm)
@@ -13,6 +13,10 @@ type
     BitBtn1: TBitBtn;
     Button1: TButton;
     Button2: TButton;
+    STButton1: TSTButton;
+    STButton2: TSTButton;
+    STButton3: TSTButton;
+    STButton4: TSTButton;
     procedure BtSaveClick(Sender: TObject);
     procedure Button2Click(Sender: TObject);
     procedure Button1Click(Sender: TObject);
@@ -20,6 +24,7 @@ type
     procedure FormResize(Sender: TObject);
     procedure SaveAsExel1Click(Sender: TObject);
     procedure N3Click(Sender: TObject);
+    procedure STButton1Click(Sender: TObject);
 
  
   private
@@ -399,8 +404,8 @@ procedure TFResultForm.FormCreate(Sender: TObject);
 Var
   TekDir: string;
 begin
-  TekDir:=ExtractFilePath(Paramstr(0));
-  Application.HelpFile:=TekDir+'VneOsEmm.hlp';
+//  TekDir:=ExtractFilePath(Paramstr(0));
+//  Application.HelpFile:=TekDir+'VneOsEmm.hlp';
 
 end;
 
@@ -428,8 +433,13 @@ procedure TFResultForm.N3Click(Sender: TObject);
 var
   TekDir: string;
 begin
-  Tekdir:=ExtractFilePath(Paramstr(0));
-  Application.HelpSystem.ShowContextHelp(1,TekDir+'Help\VneOsEmm.hlp');
+//  Tekdir:=ExtractFilePath(Paramstr(0));
+//  Application.HelpSystem.ShowContextHelp(1,TekDir+'Help\VneOsEmm.hlp');
+end;
+
+procedure TFResultForm.STButton1Click(Sender: TObject);
+begin
+    ModalResult:=mrOk;
 end;
 
 end.

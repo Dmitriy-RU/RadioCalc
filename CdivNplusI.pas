@@ -44,7 +44,7 @@ var
 
 implementation
 
-uses CdivN,Math;
+uses CdivN,Math, Constants;
 
 {$R *.dfm}
 
@@ -64,8 +64,8 @@ procedure TfCdivNplusI.etCdivNplusIIdivNExit(Sender: TObject);
 begin
     if  rbCdivNplusICdivN.Checked then
       begin
-        etCdivNplusICdivI.Text:=FloatToStr(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10)));
-        etCdivNplusICdivNplusI.Text:=FloatToStr(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/(1+Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10))));
+        etCdivNplusICdivI.Text:=FloatToStr(RoundTo(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10)),RoundToRange));
+        etCdivNplusICdivNplusI.Text:=FloatToStr(RoundTo(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/(1+Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10))),RoundToRange));
       end;
 end;
 
@@ -73,8 +73,8 @@ procedure TfCdivNplusI.etCdivNplusICdivNExit(Sender: TObject);
 begin
     if  rbCdivNplusIIdivN.Checked then
       begin
-        etCdivNplusICdivI.Text:=FloatToStr(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10)));
-        etCdivNplusICdivNplusI.Text:=FloatToStr(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/(1+Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10))));
+        etCdivNplusICdivI.Text:=FloatToStr(RoundTo(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10)),RoundToRange));
+        etCdivNplusICdivNplusI.Text:=FloatToStr(RoundTo(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/(1+Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10))),RoundToRange));
       end;
 end;
 
@@ -82,14 +82,14 @@ procedure TfCdivNplusI.etCdivNplusICdivIExit(Sender: TObject);
 begin
     if  rbCdivNplusICdivN.Checked then
       begin
-        etCdivNplusIIdivN.Text:=FloatToStr(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/Power(10,StrToFloat(etCdivNplusICdivI.Text)/10)));
-        etCdivNplusICdivNplusI.Text:=FloatToStr(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/(1+Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10))));
+        etCdivNplusIIdivN.Text:=FloatToStr(RoundTo(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/Power(10,StrToFloat(etCdivNplusICdivI.Text)/10)),RoundToRange));
+        etCdivNplusICdivNplusI.Text:=FloatToStr(RoundTo(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/(1+Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10))),RoundToRange));
       end
     else
         if  rbCdivNplusIIdivN.Checked then
           begin
-            etCdivNplusICdivN.Text:=FloatToStr(10*log10(Power(10,StrToFloat(etCdivNplusICdivI.Text)/10)*Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10)));
-            etCdivNplusICdivNplusI.Text:=FloatToStr(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/(1+Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10))));
+            etCdivNplusICdivN.Text:=FloatToStr(RoundTo(10*log10(Power(10,StrToFloat(etCdivNplusICdivI.Text)/10)*Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10)),RoundToRange));
+            etCdivNplusICdivNplusI.Text:=FloatToStr(RoundTo(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/(1+Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10))),RoundToRange));
           end;
 end;
 
@@ -97,14 +97,14 @@ procedure TfCdivNplusI.etCdivNplusICdivNplusIExit(Sender: TObject);
 begin
     if  rbCdivNplusICdivN.Checked then
       begin
-        etCdivNplusIIdivN.Text:=FloatToStr(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/Power(10,StrToFloat(etCdivNplusICdivNplusI.Text)/10)-1));
-        etCdivNplusICdivI.Text:=FloatToStr(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10)));
+        etCdivNplusIIdivN.Text:=FloatToStr(RoundTo(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/Power(10,StrToFloat(etCdivNplusICdivNplusI.Text)/10)-1),RoundToRange));
+        etCdivNplusICdivI.Text:=FloatToStr(RoundTo(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10)),RoundToRange));
       end
     else
         if  rbCdivNplusIIdivN.Checked then
           begin
-            etCdivNplusICdivN.Text:=FloatToStr(10*log10(Power(10,StrToFloat(etCdivNplusICdivNplusI.Text)/10)*(1+Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10))));
-            etCdivNplusICdivI.Text:=FloatToStr(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10)));
+            etCdivNplusICdivN.Text:=FloatToStr(RoundTo(10*log10(Power(10,StrToFloat(etCdivNplusICdivNplusI.Text)/10)*(1+Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10))),RoundToRange));
+            etCdivNplusICdivI.Text:=FloatToStr(RoundTo(10*log10(Power(10,StrToFloat(etCdivNplusICdivN.Text)/10)/Power(10,StrToFloat(etCdivNplusIIdivN.Text)/10)),RoundToRange));
           end;
 end;
 

@@ -154,7 +154,6 @@ type
     etGRelEfficiency: TEdit;
     MainMenu1: TMainMenu;
     Help1: TMenuItem;
-    Label56: TLabel;
     Label75: TLabel;
     Label57: TLabel;
     STButton1: TSTButton;
@@ -330,7 +329,7 @@ begin
         else
             if rbFreqWaveUnitsmm.Checked then
                 l:=l*1000;
-    etFreqWaveWavelength.Text:=FloatToSTr(RoundTo(l,RoundToRange));
+    etFreqWaveWavelength.Text:=FloatToStr(RoundTo(l,RoundToRange));
 end;
 
 procedure TfCalculation.btnFreqWaveWaveToFreqClick(Sender: TObject);
@@ -355,7 +354,7 @@ begin
         else
             if rbFreqWaveUnitsKHz.Checked then
                 f:=f/power(10,3);
-    etFreqWaveFrequency.Text:=FloatToSTr(RoundTo(f,RoundToRange));
+    etFreqWaveFrequency.Text:=FloatToStr(RoundTo(f,RoundToRange));
 end;
 
 procedure TfCalculation.btnTheta3dBPeakGainClick(Sender: TObject);
@@ -383,24 +382,84 @@ begin
     etSpreadLossDistance.Text:=FloatToStr(RoundTo(sqrt(1/(4*pi*Power(10,-StrToFloat(etSpreadLossSpreadingLoss.Text)/10)))/1000,RoundToRange));
 end;
 
+function AP_8(Fi,Gmax : double) : double;
+var
+    DdivL : double;
+    Fim,Fir,G1 : double;
+begin
+    DdivL:=Power(10,(Gmax-7.7)/20);
+    G1:=2+15*log10(DdivL);
+    Fim:=20/DdivL*sqrt(Gmax-G1);
+    if DdivL>=100 then
+      begin
+        Fir:=15.85*Power(DdivL,-0.6);
+        if Fi<=0 then
+            raise EInvalidArgument.Create(SGRelError)
+        else
+            if Fi<Fim then
+                Result:=Gmax-2.5*0.001*sqr(DdivL*Fi)
+            else
+                if Fi<Fir then
+                    Result:=G1
+                else
+                    if Fi<48 then
+                        Result:=32-25*log10(Fi)
+                    else
+                        if Fi<=180 then
+                            Result:=-10
+                        else
+                            raise EInvalidArgument.Create(SGRelError);
+      end
+    else
+      begin
+        Fir:=100/DdivL;
+        if Fi<=0 then
+            raise EInvalidArgument.Create(SGRelError)
+        else
+            if Fi<Fim then
+                Result:=Gmax-2.5*0.001*sqr(DdivL*Fi)
+            else
+                if Fi<Fir then
+                    Result:=G1
+                else
+                    if Fi<48 then
+                        Result:=52-10*log10(DdivL)-25*log10(Fi)
+                    else
+                        if Fi<=180 then
+                            Result:=10-10*log10(DdivL)
+                        else
+                            raise EInvalidArgument.Create(SGRelError);
+      end;
+
+end;
+
 procedure TfCalculation.btnGRelRelativeGainClick(Sender: TObject);
 var
-    DdivL,G1,Gmax,Fi,Fim,Fir : double;
+    DdivL,{G1,}Gmax,Fi,Fim{,Fir} : double;
 begin
     Fi:=StrToFloat(etGRelOffaxisAngle.Text);
     case cbGRelPattern.ItemIndex of
-        0 : begin //parabolic
-                etGRelRelativeGain.Text:=FloatToStr(RoundTo(-12*sqr(Fi/StrToFloat(etGRelHalfPowerBW.Text)),RoundToRange));
-            end;
-        1 : begin
+        0 : begin
                 Gmax:=Power(10,StrToFloat(etGRelPeakGain.Text)/10);
                 DdivL:=sqrt(abs(Gmax)/(sqr(pi)*StrToFloat(etGRelEfficiency.Text)));
+                Gmax:=StrToFloat(etGRelPeakGain.Text);
+                Fim:=max(1,100/DdivL);
+                if Fi<Fim then
+                    etGRelRelativeGain.Text:=FloatToStr(RoundTo(AP_8(Fi,Gmax)-Gmax,RoundToRange))
+                else
+                    if Fi<48 then
+                        etGRelRelativeGain.Text:=FloatToStr(RoundTo(29-25*log10(Fi)-Gmax,RoundToRange))
+                    else
+                        if (Fi<=180) then
+                            etGRelRelativeGain.Text:=FloatToStr(RoundTo(-10-Gmax,RoundToRange))
+
+{
                 Gmax:=StrToFloat(etGRelPeakGain.Text);
                 G1:=min(Gmax,-1+15*log10(DdivL));
                 Fim:=20*sqrt(Gmax-G1)/DdivL;
                 Fir:=15.85*Power(DdivL,-0.6);
                 if  (Fi<=Fim) and (Fi>=0) then
-                    etGRelRelativeGain.Text:=FloatToStr(RoundTo(0.0025*sqr(DdivL*Fi),RoundToRange))
+                    etGRelRelativeGain.Text:=FloatToStr(RoundTo(-0.0025*sqr(DdivL*Fi),RoundToRange))
                 else
                     if Fi<=Fir then
                         etGRelRelativeGain.Text:=FloatToStr(RoundTo(G1-Gmax,RoundToRange))
@@ -409,19 +468,29 @@ begin
                             etGRelRelativeGain.Text:=FloatToStr(RoundTo(29-25*log10(Fi)-Gmax,RoundToRange))
                         else
                             if Fi<=180 then
-                                etGRelRelativeGain.Text:=FloatToStr(RoundTo(-10-Gmax,RoundToRange))
+                                etGRelRelativeGain.Text:=FloatToStr(RoundTo(-10-Gmax,RoundToRange))}
                             else
                                 raise EInvalidArgument.Create(SGRelError);
             end;
-        2 : begin
+        1 : begin
                 Gmax:=Power(10,StrToFloat(etGRelPeakGain.Text)/10);
                 DdivL:=sqrt(abs(Gmax)/(sqr(pi)*StrToFloat(etGRelEfficiency.Text)));
                 Gmax:=StrToFloat(etGRelPeakGain.Text);
-                G1:=min(Gmax,2+15*log10(DdivL));
+                Fim:=max(1,100/DdivL);
+                if Fi<Fim then
+                    etGRelRelativeGain.Text:=FloatToStr(RoundTo(AP_8(Fi,Gmax)-Gmax,RoundToRange))
+                else
+                    if Fi<48 then
+                        etGRelRelativeGain.Text:=FloatToStr(RoundTo(32-25*log10(Fi)-Gmax,RoundToRange))
+                    else
+                        if (Fi<=180) then
+                            etGRelRelativeGain.Text:=FloatToStr(RoundTo(-10-Gmax,RoundToRange))
+
+{                G1:=min(Gmax,2+15*log10(DdivL));
                 Fim:=20*sqrt(Gmax-G1)/DdivL;
                 Fir:=15.85*Power(DdivL,-0.6);
                 if  (Fi<=Fim) and (Fi>=0) then
-                    etGRelRelativeGain.Text:=FloatToStr(RoundTo(0.0025*sqr(DdivL*Fi),RoundToRange))
+                    etGRelRelativeGain.Text:=FloatToStr(RoundTo(-0.0025*sqr(DdivL*Fi),RoundToRange))
                 else
                     if Fi<=Fir then
                         etGRelRelativeGain.Text:=FloatToStr(RoundTo(G1-Gmax,RoundToRange))
@@ -430,7 +499,7 @@ begin
                             etGRelRelativeGain.Text:=FloatToStr(RoundTo(32-25*log10(Fi)-Gmax,RoundToRange))
                         else
                             if Fi<=180 then
-                                etGRelRelativeGain.Text:=FloatToStr(RoundTo(-10-Gmax,RoundToRange))
+                                etGRelRelativeGain.Text:=FloatToStr(RoundTo(-10-Gmax,RoundToRange))}
                             else
                                 raise EInvalidArgument.Create(SGRelError);
             end;
@@ -440,12 +509,9 @@ end;
 procedure TfCalculation.btnGRelOffaxisAngleClick(Sender: TObject);
 begin
     case cbGRelPattern.ItemIndex of
-        0 : begin //parabolic
-                etGRelOffaxisAngle.Text:=FloatToStr(RoundTo(StrToFloat(etGRelHalfPowerBW.Text)*sqrt(-StrToFloat(etGRelRelativeGain.Text)/12),RoundToRange));
+        0 : begin
             end;
         1 : begin
-            end;
-        2 : begin
             end;
     end;
 end;
@@ -453,12 +519,9 @@ end;
 procedure TfCalculation.btnGRelHalfPowerBWClick(Sender: TObject);
 begin
     case cbGRelPattern.ItemIndex of
-        0 : begin //parabolic
-                etGRelHalfPowerBW.Text:=FloatToStr(RoundTo(StrToFloat(etGRelOffaxisAngle.Text)/sqrt(-StrToFloat(etGRelRelativeGain.Text)/12),RoundToRange));
+        0 : begin
             end;
         1 : begin
-            end;
-        2 : begin
             end;
     end;
 end;
@@ -583,7 +646,7 @@ begin
     d:=StrToFloat(etAnglesDistanceToEarth.Text);
     if rbAnglesSatelliteHeight.Checked then
       begin
-        etAnglesDistanceToEarth.Text:=FloatToSTr(RoundTo(Re*cos(EAng*pi/180+pi/2)+sqrt(sqr(Re*cos(EAng*pi/180+pi/2))+2*Re*h+sqr(h)),RoundToRange));
+        etAnglesDistanceToEarth.Text:=FloatToStr(RoundTo(Re*cos(EAng*pi/180+pi/2)+sqrt(sqr(Re*cos(EAng*pi/180+pi/2))+2*Re*h+sqr(h)),RoundToRange));
         etAnglesAngleAtSatellite.Text:=FloatToStr(RoundTo(arcsin(Re*sin(EAng*pi/180+pi/2)/(Re+h))*180/pi,RoundToRange));
       end
     else
@@ -713,7 +776,7 @@ end;
 
 procedure TfCalculation.cbGRelPatternChange(Sender: TObject);
 begin
-    if cbGRelPattern.ItemIndex=0 then
+(*    if cbGRelPattern.ItemIndex=0 then
       begin
         etGRelHalfPowerBW.Enabled:=true;
         btnGRelHalfPowerBW.Enabled:=true;
@@ -724,7 +787,7 @@ begin
         etGRelHalfPowerBW.Enabled:=false;
         btnGRelHalfPowerBW.Enabled:=false;
         btnGRelOffaxisAngle.Enabled:=false;
-      end;
+      end;*)
 
 end;
 

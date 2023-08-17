@@ -1,20 +1,21 @@
 object fArcOfVisibility: TfArcOfVisibility
   Left = 239
   Top = 177
+  HelpContext = 1000004000
   BorderStyle = bsDialog
   Caption = #1056#1072#1089#1095#1077#1090' '#1076#1091#1075#1080' '#1074#1080#1076#1080#1084#1086#1089#1090#1080' '#1043#1057#1054' '#1080#1079' '#1090#1086#1095#1082#1080' '#1088#1072#1079#1084#1077#1097#1077#1085#1080#1103' '#1079#1072#1076#1072#1085#1085#1086#1081' '#1047#1057
   ClientHeight = 222
   ClientWidth = 450
-  Color = 14155735
+  Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
-  Font.Height = -16
-  Font.Name = 'MS Sans Serif'
+  Font.Height = -13
+  Font.Name = 'Arial'
   Font.Style = []
   OldCreateOrder = False
   Position = poScreenCenter
   PixelsPerInch = 96
-  TextHeight = 20
+  TextHeight = 16
   object GroupBox1: TGroupBox
     Left = 0
     Top = 0
@@ -25,37 +26,49 @@ object fArcOfVisibility: TfArcOfVisibility
     Color = clBtnFace
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
-    Font.Height = -16
-    Font.Name = 'MS Sans Serif'
-    Font.Style = []
+    Font.Height = -13
+    Font.Name = 'Arial'
+    Font.Style = [fsBold]
     ParentColor = False
     ParentFont = False
     TabOrder = 0
     object Label22: TLabel
       Left = 16
       Top = 188
-      Width = 123
-      Height = 20
+      Width = 96
+      Height = 16
       Caption = #1044#1091#1075#1072' '#1074#1080#1076#1080#1084#1086#1089#1090#1080
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = 'Arial'
+      Font.Style = []
+      ParentFont = False
     end
     object Label23: TLabel
       Left = 272
       Top = 192
-      Width = 40
-      Height = 20
+      Width = 31
+      Height = 16
       Caption = #1075#1088#1072#1076'.'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = 'Arial'
+      Font.Style = []
+      ParentFont = False
     end
     object pcArcOfVisibility: TPageControl
       Left = 2
-      Top = 22
+      Top = 18
       Width = 446
       Height = 154
       ActivePage = tsDegreesOnly
       Align = alTop
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -16
-      Font.Name = 'Tahoma'
+      Font.Height = -13
+      Font.Name = 'Arial'
       Font.Style = []
       ParentFont = False
       Style = tsFlatButtons
@@ -65,7 +78,7 @@ object fArcOfVisibility: TfArcOfVisibility
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
         Font.Height = -16
-        Font.Name = 'Tahoma'
+        Font.Name = 'Arial'
         Font.Style = []
         ParentFont = False
         object Label4: TLabel
@@ -111,19 +124,19 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 416
           Top = 0
           Width = 9
-          Height = 19
+          Height = 18
           Caption = 'o'
         end
         object Label3: TLabel
           Left = 8
           Top = 16
-          Width = 227
-          Height = 19
+          Width = 175
+          Height = 16
           Caption = #1064#1080#1088#1086#1090#1072' '#1090#1086#1095#1082#1080' (-90...90, '#1075#1088#1072#1076'.)'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
-          Font.Height = -16
-          Font.Name = 'Tahoma'
+          Font.Height = -13
+          Font.Name = 'Arial'
           Font.Style = []
           ParentFont = False
         end
@@ -131,19 +144,19 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 416
           Top = 32
           Width = 9
-          Height = 19
+          Height = 18
           Caption = 'o'
         end
         object Label6: TLabel
           Left = 8
           Top = 48
-          Width = 249
-          Height = 19
+          Width = 192
+          Height = 16
           Caption = #1044#1086#1083#1075#1086#1090#1072' '#1090#1086#1095#1082#1080' (-180...180, '#1075#1088#1072#1076'.)'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
-          Font.Height = -16
-          Font.Name = 'Tahoma'
+          Font.Height = -13
+          Font.Name = 'Arial'
           Font.Style = []
           ParentFont = False
         end
@@ -151,19 +164,19 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 416
           Top = 64
           Width = 9
-          Height = 19
+          Height = 18
           Caption = 'o'
         end
         object Label9: TLabel
           Left = 8
           Top = 80
-          Width = 229
-          Height = 38
+          Width = 217
+          Height = 32
           Caption = #1052#1080#1085#1080#1084#1072#1083#1100#1085#1099#1081' '#1091#1075#1086#1083' '#1074#1080#1076#1080#1084#1086#1089#1090#1080' '#1043#1057#1054' (0...90, '#1075#1088#1072#1076'.)'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
-          Font.Height = -16
-          Font.Name = 'Tahoma'
+          Font.Height = -13
+          Font.Name = 'Arial'
           Font.Style = []
           ParentFont = False
           WordWrap = True
@@ -172,7 +185,13 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 264
           Top = 8
           Width = 49
-          Height = 27
+          Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 0
           Text = '0'
         end
@@ -180,7 +199,7 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 313
           Top = 8
           Width = 16
-          Height = 27
+          Height = 24
           Associate = etLatIntPart
           Min = -90
           Max = 90
@@ -190,7 +209,13 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 352
           Top = 8
           Width = 41
-          Height = 27
+          Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 2
           Text = '0'
         end
@@ -198,7 +223,7 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 393
           Top = 8
           Width = 16
-          Height = 27
+          Height = 24
           Associate = etLatFracPart
           Max = 99
           TabOrder = 3
@@ -207,7 +232,13 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 264
           Top = 40
           Width = 49
-          Height = 27
+          Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 4
           Text = '0'
         end
@@ -215,7 +246,7 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 313
           Top = 40
           Width = 16
-          Height = 27
+          Height = 24
           Associate = etLongIntPart
           Min = -180
           Max = 180
@@ -225,7 +256,13 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 352
           Top = 40
           Width = 41
-          Height = 27
+          Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 6
           Text = '0'
         end
@@ -233,7 +270,7 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 393
           Top = 40
           Width = 16
-          Height = 27
+          Height = 24
           Associate = etLongFracPart
           Max = 99
           TabOrder = 7
@@ -242,7 +279,13 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 264
           Top = 72
           Width = 49
-          Height = 27
+          Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 8
           Text = '0'
         end
@@ -250,7 +293,7 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 313
           Top = 72
           Width = 16
-          Height = 27
+          Height = 24
           Associate = etMinAngleIntPart
           Max = 90
           TabOrder = 9
@@ -259,7 +302,13 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 352
           Top = 72
           Width = 41
-          Height = 27
+          Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 10
           Text = '0'
         end
@@ -267,7 +316,7 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 393
           Top = 72
           Width = 16
-          Height = 27
+          Height = 24
           Associate = etMinAngleFracPart
           Max = 99
           TabOrder = 11
@@ -292,23 +341,41 @@ object fArcOfVisibility: TfArcOfVisibility
         object Label12: TLabel
           Left = 8
           Top = 16
-          Width = 227
-          Height = 19
+          Width = 175
+          Height = 16
           Caption = #1064#1080#1088#1086#1090#1072' '#1090#1086#1095#1082#1080' (-90...90, '#1075#1088#1072#1076'.)'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
         end
         object Label15: TLabel
           Left = 8
           Top = 48
-          Width = 249
-          Height = 19
+          Width = 192
+          Height = 16
           Caption = #1044#1086#1083#1075#1086#1090#1072' '#1090#1086#1095#1082#1080' (-180...180, '#1075#1088#1072#1076'.)'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
         end
         object Label18: TLabel
           Left = 8
           Top = 80
-          Width = 229
-          Height = 38
+          Width = 217
+          Height = 32
           Caption = #1052#1080#1085#1080#1084#1072#1083#1100#1085#1099#1081' '#1091#1075#1086#1083' '#1074#1080#1076#1080#1084#1086#1089#1090#1080' '#1043#1057#1054' (0...90, '#1075#1088#1072#1076'.)'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
           WordWrap = True
         end
         object Label10: TLabel
@@ -407,7 +474,13 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 264
           Top = 8
           Width = 25
-          Height = 27
+          Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 0
           Text = '0'
         end
@@ -415,7 +488,7 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 289
           Top = 8
           Width = 16
-          Height = 27
+          Height = 24
           Associate = etLatDegrees
           Min = -90
           Max = 90
@@ -425,7 +498,13 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 320
           Top = 8
           Width = 25
-          Height = 27
+          Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 2
           Text = '0'
         end
@@ -433,7 +512,7 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 345
           Top = 8
           Width = 16
-          Height = 27
+          Height = 24
           Associate = etLatMinutes
           Max = 59
           TabOrder = 3
@@ -442,7 +521,13 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 376
           Top = 8
           Width = 25
-          Height = 27
+          Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 4
           Text = '0'
         end
@@ -450,7 +535,7 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 401
           Top = 8
           Width = 16
-          Height = 27
+          Height = 24
           Associate = etLatSeconds
           Max = 59
           TabOrder = 5
@@ -459,7 +544,13 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 264
           Top = 40
           Width = 25
-          Height = 27
+          Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 6
           Text = '0'
         end
@@ -467,7 +558,7 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 289
           Top = 40
           Width = 16
-          Height = 27
+          Height = 24
           Associate = etLongDegrees
           Min = -180
           Max = 180
@@ -477,7 +568,13 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 320
           Top = 40
           Width = 25
-          Height = 27
+          Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 8
           Text = '0'
         end
@@ -485,7 +582,7 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 345
           Top = 40
           Width = 16
-          Height = 27
+          Height = 24
           Associate = etLongMinutes
           Max = 59
           TabOrder = 9
@@ -494,7 +591,13 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 376
           Top = 40
           Width = 25
-          Height = 27
+          Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 10
           Text = '0'
         end
@@ -502,7 +605,7 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 401
           Top = 40
           Width = 16
-          Height = 27
+          Height = 24
           Associate = etLongSeconds
           Max = 59
           TabOrder = 11
@@ -511,7 +614,13 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 264
           Top = 72
           Width = 25
-          Height = 27
+          Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 12
           Text = '0'
         end
@@ -519,7 +628,7 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 289
           Top = 72
           Width = 16
-          Height = 27
+          Height = 24
           Associate = etMinAngleDegrees
           Max = 90
           TabOrder = 13
@@ -528,7 +637,13 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 320
           Top = 72
           Width = 25
-          Height = 27
+          Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 14
           Text = '0'
         end
@@ -536,7 +651,7 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 345
           Top = 72
           Width = 16
-          Height = 27
+          Height = 24
           Associate = etMinAngleMinutes
           Max = 59
           TabOrder = 15
@@ -545,7 +660,13 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 376
           Top = 72
           Width = 25
-          Height = 27
+          Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 16
           Text = '0'
         end
@@ -553,7 +674,7 @@ object fArcOfVisibility: TfArcOfVisibility
           Left = 401
           Top = 72
           Width = 16
-          Height = 27
+          Height = 24
           Associate = etMinAngleSeconds
           Max = 59
           TabOrder = 17
@@ -572,11 +693,11 @@ object fArcOfVisibility: TfArcOfVisibility
       Left = 144
       Top = 184
       Width = 121
-      Height = 28
+      Height = 24
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -16
-      Font.Name = 'MS Sans Serif'
+      Font.Height = -13
+      Font.Name = 'Arial'
       Font.Style = []
       ParentFont = False
       ReadOnly = True
@@ -584,17 +705,17 @@ object fArcOfVisibility: TfArcOfVisibility
       Text = '0'
     end
     object STButton1: TSTButton
-      Left = 328
-      Top = 192
-      Width = 105
-      Height = 22
+      Left = 352
+      Top = 184
+      Width = 79
+      Height = 20
       BorderStyle = sbsSingle
       Caption = #1056#1072#1089#1089#1095#1080#1090#1072#1090#1100
       Color = clBtnFace
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -16
-      Font.Name = 'Verdana'
+      Font.Height = -13
+      Font.Name = 'Arial'
       Font.Style = [fsBold]
       ParentColor = False
       ParentFont = False

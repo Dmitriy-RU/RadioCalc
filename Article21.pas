@@ -36,7 +36,6 @@ type
     aqServicesrv_id: TAutoIncField;
     aqServicedesc: TWideStringField;
     aqAngleslimit_angle: TFloatField;
-    aqAnglesGain: TIntegerField;
     dbcbService: TDBLookupComboBox;
     aqTblSrv: TADOQuery;
     dsTblSrv: TDataSource;
@@ -46,6 +45,7 @@ type
     Label5: TLabel;
     aqAnglesoffaxis_angle: TFloatField;
     STButton1: TSTButton;
+    aqAnglesGain: TFloatField;
     procedure rbGlobalBeamClick(Sender: TObject);
     procedure rbOffAxisGainClick(Sender: TObject);
     procedure etFreqMinExit(Sender: TObject);
@@ -207,7 +207,7 @@ begin
                 Sheet.Range['A'+IntToStr(j),'C'+IntToStr(j)].Font.Bold:=true;
                 Sheet.Range['A'+IntToStr(j),'C'+IntToStr(j)].NumberFormat:='@';
                 Sheet.Range['A'+IntToStr(j),'D'+IntToStr(j)].Interior.Color:=clSilver;
-                Sheet.Cells[j,1]:=FloatToStr(cur_freq_max)+'-'+aqCalc.FieldByName('FREQ_MIN').AsString;
+                Sheet.Cells[j,1]:=FloatToStr(cur_freq_max)+' - '+aqCalc.FieldByName('FREQ_MIN').AsString+', ÌÃö';
                 Inc(j);
                 Sheet.Cells[j,1]:=SArticle21ReportNoLimits;
                 Inc(j);
@@ -219,7 +219,7 @@ begin
             Sheet.Range['A'+IntToStr(j),'C'+IntToStr(j)].Font.Bold:=true;
             Sheet.Range['A'+IntToStr(j),'C'+IntToStr(j)].NumberFormat:='@';
             Sheet.Range['A'+IntToStr(j),'D'+IntToStr(j)].Interior.Color:=clSilver;
-            Sheet.Cells[j,1]:=aqCalc.FieldByName('FREQ_MIN').AsString+'-'+aqCalc.FieldByName('FREQ_MAX').AsString;
+            Sheet.Cells[j,1]:=aqCalc.FieldByName('FREQ_MIN').AsString+' - '+aqCalc.FieldByName('FREQ_MAX').AsString+', ÌÃö';
             Sheet.Cells[j,3]:=aqCalc.FieldByName('COMMENTS').AsString;
             Inc(j);
             Sheet.Range['A'+IntToStr(j),'D'+IntToStr(j)].WrapText:=true;
@@ -248,7 +248,7 @@ begin
         Sheet.Range['A'+IntToStr(j),'C'+IntToStr(j)].Font.Bold:=true;
         Sheet.Range['A'+IntToStr(j),'C'+IntToStr(j)].NumberFormat:='@';
         Sheet.Range['A'+IntToStr(j),'D'+IntToStr(j)].Interior.Color:=clSilver;
-        Sheet.Cells[j,1]:=FloatToStr(cur_freq_max)+'-'+etFreqMax.Text;
+        Sheet.Cells[j,1]:=FloatToStr(cur_freq_max)+' - '+etFreqMax.Text+', ÌÃö';
         Inc(j);
         Sheet.Cells[j,1]:=SArticle21ReportNoLimits;
       end;

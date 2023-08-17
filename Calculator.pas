@@ -171,42 +171,42 @@ end;
 
 procedure TfCalculator.STButton1MouseEnter(Sender: TObject);
 begin
-    stHint.Caption:='Перевод абсолютных величин в относительные';
+    stHint.Caption:=SdBAbsTitle;
 end;
 
 procedure TfCalculator.STButton2MouseEnter(Sender: TObject);
 begin
-    stHint.Caption:='Перевод длины волны в частоту и обратно';
+    stHint.Caption:=SFreqWaveTitle;
 end;
 
 procedure TfCalculator.STButton3MouseEnter(Sender: TObject);
 begin
-    stHint.Caption:='Расчет коэффициента усиления антенны';
+    stHint.Caption:=SGMaxTitle;
 end;
 
 procedure TfCalculator.STButton7MouseEnter(Sender: TObject);
 begin
-    stHint.Caption:='Расчет шумовой температуры';
+    stHint.Caption:=SNoiseTempTitle;
 end;
 
 procedure TfCalculator.STButton4MouseEnter(Sender: TObject);
 begin
-    stHint.Caption:='Расчет потерь распространения в свободном пространстве';
+    stHint.Caption:=SPathLossTitle;
 end;
 
 procedure TfCalculator.STButton6MouseEnter(Sender: TObject);
 begin
-    stHint.Caption:='Расчет ширины диаграммы направленности по уровню половинной мощности';
+    stHint.Caption:=STheta3dBTitle;
 end;
 
 procedure TfCalculator.STButton8MouseEnter(Sender: TObject);
 begin
-    stHint.Caption:='Расчет потерь распространения';
+    stHint.Caption:=SSpreadLossTitle;
 end;
 
 procedure TfCalculator.STButton9MouseEnter(Sender: TObject);
 begin
-    stHint.Caption:='Расчет периода обращения спутника';
+    stHint.Caption:=SPeriodTitle;
 end;
 
 procedure TfCalculator.STButton10MouseEnter(Sender: TObject);
@@ -216,12 +216,12 @@ end;
 
 procedure TfCalculator.STButton5MouseEnter(Sender: TObject);
 begin
-    stHint.Caption:='Расчет добротности на прием';
+    stHint.Caption:=SGdivTTitle;
 end;
 
 procedure TfCalculator.STButton11MouseEnter(Sender: TObject);
 begin
-    stHint.Caption:='Бюджет радиолинии';
+    stHint.Caption:=SCdivNTitle;
 end;
 
 procedure TfCalculator.STButton12MouseEnter(Sender: TObject);

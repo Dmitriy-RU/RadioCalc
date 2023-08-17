@@ -1,6 +1,7 @@
 object fCalculator: TfCalculator
   Left = 267
   Top = 185
+  HelpContext = 1000002000
   BorderIcons = [biSystemMenu]
   BorderStyle = bsSingle
   Caption = #1042#1089#1087#1086#1084#1086#1075#1072#1090#1077#1083#1100#1085#1099#1077' '#1088#1072#1089#1095#1077#1090#1099
@@ -214,6 +215,7 @@ object fCalculator: TfCalculator
     Top = 16
     Width = 97
     Height = 17
+    HelpContext = 1000002000
     Alignment = taCenter
     AutoSize = False
     BorderStyle = sbsSingle
@@ -236,6 +238,7 @@ object fCalculator: TfCalculator
     Top = 40
     Width = 97
     Height = 17
+    HelpContext = 1000002000
     Alignment = taCenter
     AutoSize = False
     BorderStyle = sbsSingle
