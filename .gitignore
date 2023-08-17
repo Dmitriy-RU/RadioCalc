@@ -1,0 +1,12 @@
+*.~*
+*.dcu
+/upx.*
+*.docx
+/P_ApS5.cnt
+/P_ApS5.exe
+/P_APS5.GID
+/P_ApS5.hlp
+*.res
+/Data/result.MDB
+*.ico
+~*
