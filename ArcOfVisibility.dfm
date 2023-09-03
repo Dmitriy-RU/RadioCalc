@@ -12,9 +12,7 @@ object fArcOfVisibility: TfArcOfVisibility
   Font.Height = -13
   Font.Name = 'Arial'
   Font.Style = []
-  OldCreateOrder = False
   Position = poScreenCenter
-  PixelsPerInch = 96
   TextHeight = 16
   object GroupBox1: TGroupBox
     Left = 0
@@ -84,8 +82,8 @@ object fArcOfVisibility: TfArcOfVisibility
         object Label4: TLabel
           Left = 336
           Top = 48
-          Width = 9
-          Height = 48
+          Width = 11
+          Height = 46
           Caption = '.'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -97,8 +95,8 @@ object fArcOfVisibility: TfArcOfVisibility
         object Label7: TLabel
           Left = 336
           Top = 16
-          Width = 9
-          Height = 48
+          Width = 11
+          Height = 46
           Caption = '.'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -110,8 +108,8 @@ object fArcOfVisibility: TfArcOfVisibility
         object Label1: TLabel
           Left = 336
           Top = -14
-          Width = 9
-          Height = 48
+          Width = 11
+          Height = 46
           Caption = '.'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -170,7 +168,7 @@ object fArcOfVisibility: TfArcOfVisibility
         object Label9: TLabel
           Left = 8
           Top = 80
-          Width = 217
+          Width = 216
           Height = 32
           Caption = #1052#1080#1085#1080#1084#1072#1083#1100#1085#1099#1081' '#1091#1075#1086#1083' '#1074#1080#1076#1080#1084#1086#1089#1090#1080' '#1043#1057#1054' (0...90, '#1075#1088#1072#1076'.)'
           Font.Charset = DEFAULT_CHARSET
@@ -367,7 +365,7 @@ object fArcOfVisibility: TfArcOfVisibility
         object Label18: TLabel
           Left = 8
           Top = 80
-          Width = 217
+          Width = 216
           Height = 32
           Caption = #1052#1080#1085#1080#1084#1072#1083#1100#1085#1099#1081' '#1091#1075#1086#1083' '#1074#1080#1076#1080#1084#1086#1089#1090#1080' '#1043#1057#1054' (0...90, '#1075#1088#1072#1076'.)'
           Font.Charset = DEFAULT_CHARSET

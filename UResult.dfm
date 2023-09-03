@@ -1,10 +1,10 @@
 object FResultForm: TFResultForm
   Left = 313
   Top = 159
-  Width = 411
-  Height = 427
   HelpContext = 1
   Caption = #1056#1077#1079#1091#1083#1100#1090#1072#1090#1099' '#1088#1072#1089#1095#1077#1090#1086#1074' '#1074#1085#1077#1086#1089#1077#1074#1086#1075#1086' '#1091#1089#1080#1083#1077#1085#1080#1103
+  ClientHeight = 388
+  ClientWidth = 395
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -12,10 +12,8 @@ object FResultForm: TFResultForm
   Font.Name = 'MS Sans Serif'
   Font.Style = []
   KeyPreview = True
-  OldCreateOrder = False
   OnCreate = FormCreate
   OnResize = FormResize
-  PixelsPerInch = 96
   TextHeight = 20
   object StringGrid1: TStringGrid
     Left = 16
@@ -50,9 +48,10 @@ object FResultForm: TFResultForm
     Top = 328
     Width = 57
     Height = 41
+    Kind = bkOK
+    NumGlyphs = 2
     TabOrder = 2
     Visible = False
-    Kind = bkOK
   end
   object Button1: TButton
     Left = 80

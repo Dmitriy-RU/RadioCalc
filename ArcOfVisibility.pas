@@ -93,9 +93,9 @@ var
 begin
     if  pcArcOfVisibility.ActivePage=tsDegreesOnly then
       begin
-        Lat:=StrToFloat(etLatIntPart.Text+DecimalSeparator+etLatFracPart.Text);
-        Long:=StrToFloat(etLongIntPart.Text+DecimalSeparator+etLongFracPart.Text);
-        MinAngle:=StrToFloat(etMinAngleIntPart.Text+DecimalSeparator+etMinAngleFracPart.Text);
+        Lat:=StrToFloat(etLatIntPart.Text+FormatSettings.DecimalSeparator+etLatFracPart.Text);
+        Long:=StrToFloat(etLongIntPart.Text+FormatSettings.DecimalSeparator+etLongFracPart.Text);
+        MinAngle:=StrToFloat(etMinAngleIntPart.Text+FormatSettings.DecimalSeparator+etMinAngleFracPart.Text);
       end
     else
       begin

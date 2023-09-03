@@ -737,7 +737,7 @@ end;
 
 procedure TfCalculation.OnKeyPress(Sender: TObject; var Key: Char);
 begin
-    if not (Key in ['0'..'9','-',decimalseparator,chr(8)]) then Key:=chr(27);
+    if not (Key in ['0'..'9','-', FormatSettings.DecimalSeparator,chr(8)]) then Key:=chr(27);
 end;
 
 procedure TfCalculation.etGmaxEfficiencyExit(Sender: TObject);

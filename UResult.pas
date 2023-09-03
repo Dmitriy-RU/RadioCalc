@@ -367,7 +367,7 @@ else
   end;
 
 end;
-  Application.MessageBox(PAnsiChar('G(f)='+Formula),'Расчетная формула',MB_OK);
+  Application.MessageBox(PWideChar('G(f)='+Formula),'Расчетная формула',MB_OK);
 end//if
 end;
 

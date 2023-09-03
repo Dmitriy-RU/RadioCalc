@@ -13,9 +13,7 @@ object fCalculation: TfCalculation
   Font.Name = 'Arial'
   Font.Style = []
   Menu = MainMenu1
-  OldCreateOrder = False
   Position = poScreenCenter
-  PixelsPerInch = 96
   TextHeight = 16
   object pcCalculation: TPageControl
     Left = 0
@@ -997,8 +995,8 @@ object fCalculation: TfCalculation
         object Label22: TLabel
           Left = 16
           Top = 55
-          Width = 273
-          Height = 17
+          Width = 262
+          Height = 16
           Caption = #1042#1099#1089#1086#1090#1072' '#1089#1087#1091#1090#1085#1080#1082#1072' '#1085#1072#1076' '#1087#1086#1074#1077#1088#1093#1085#1086#1089#1090#1100#1102' '#1047#1077#1084#1083#1080':'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -1144,8 +1142,8 @@ object fCalculation: TfCalculation
         object Label25: TLabel
           Left = 40
           Top = 48
-          Width = 169
-          Height = 33
+          Width = 131
+          Height = 32
           Caption = #1042#1099#1089#1086#1090#1072' '#1089#1087#1091#1090#1085#1080#1082#1072' '#1085#1072#1076' '#1087#1086#1074#1077#1088#1093#1085#1086#1089#1090#1100#1102' '#1079#1077#1084#1083#1080':'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -1158,7 +1156,7 @@ object fCalculation: TfCalculation
         object Label26: TLabel
           Left = 40
           Top = 96
-          Width = 164
+          Width = 163
           Height = 16
           Caption = #1059#1075#1086#1083' '#1084#1077#1089#1090#1072' '#1089' '#1079#1077#1084#1085#1086#1081' '#1090#1086#1095#1082#1080':'
           Font.Charset = DEFAULT_CHARSET
@@ -1171,7 +1169,7 @@ object fCalculation: TfCalculation
         object Label27: TLabel
           Left = 40
           Top = 128
-          Width = 106
+          Width = 105
           Height = 16
           Caption = #1059#1075#1086#1083' '#1089#1086' '#1089#1087#1091#1090#1085#1080#1082#1072':'
           Font.Charset = DEFAULT_CHARSET
@@ -1425,7 +1423,7 @@ object fCalculation: TfCalculation
         object Label31: TLabel
           Left = 24
           Top = 142
-          Width = 176
+          Width = 174
           Height = 32
           Caption = #1050#1086#1101#1092#1092#1080#1094#1080#1077#1085#1090' '#1080#1089#1087#1086#1083#1100#1079#1086#1074#1072#1085#1080#1103' '#1087#1086#1074#1077#1088#1093#1085#1086#1089#1090#1080':'
           Font.Charset = DEFAULT_CHARSET
@@ -1710,8 +1708,8 @@ object fCalculation: TfCalculation
         object Label34: TLabel
           Left = 8
           Top = 59
-          Width = 209
-          Height = 14
+          Width = 206
+          Height = 16
           Caption = #1052#1072#1082#1089#1080#1084#1072#1083#1100#1085#1086#1077' '#1091#1089#1080#1083#1077#1085#1080#1077' '#1072#1085#1090#1077#1085#1085#1099':'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -1724,7 +1722,7 @@ object fCalculation: TfCalculation
         object Label36: TLabel
           Left = 8
           Top = 78
-          Width = 177
+          Width = 174
           Height = 32
           Caption = #1050#1086#1101#1092#1092#1080#1094#1080#1077#1085#1090' '#1080#1089#1087#1086#1083#1100#1079#1086#1074#1072#1085#1080#1103' '#1087#1086#1074#1077#1088#1093#1085#1086#1089#1090#1080':'
           Font.Charset = DEFAULT_CHARSET
@@ -1738,7 +1736,7 @@ object fCalculation: TfCalculation
         object Label38: TLabel
           Left = 8
           Top = 113
-          Width = 225
+          Width = 214
           Height = 32
           Caption = #1064#1080#1088#1080#1085#1072' '#1076#1080#1072#1075#1088#1072#1084#1084#1099' '#1087#1086' '#1087#1086#1083#1086#1074#1080#1085#1085#1086#1081' '#1084#1086#1097#1085#1086#1089#1090#1080':'
           Font.Charset = DEFAULT_CHARSET
@@ -1908,7 +1906,7 @@ object fCalculation: TfCalculation
         object Label43: TLabel
           Left = 16
           Top = 81
-          Width = 213
+          Width = 210
           Height = 32
           Caption = #1064#1080#1088#1080#1085#1072' '#1076#1080#1072#1075#1088#1072#1084#1084#1099' '#1087#1086' '#1087#1086#1083#1086#1074#1080#1085#1085#1086#1081' '#1084#1086#1097#1085#1086#1089#1090#1080':'
           Font.Charset = DEFAULT_CHARSET
@@ -1961,8 +1959,8 @@ object fCalculation: TfCalculation
         object Label47: TLabel
           Left = 16
           Top = 59
-          Width = 209
-          Height = 22
+          Width = 206
+          Height = 16
           Caption = #1052#1072#1082#1089#1080#1084#1072#1083#1100#1085#1086#1077' '#1091#1089#1080#1083#1077#1085#1080#1077' '#1072#1085#1090#1077#1085#1085#1099':'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -2089,7 +2087,6 @@ object fCalculation: TfCalculation
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
-          ItemHeight = 16
           ItemIndex = 0
           ParentFont = False
           TabOrder = 0
@@ -2190,8 +2187,8 @@ object fCalculation: TfCalculation
         object Label50: TLabel
           Left = 16
           Top = 59
-          Width = 209
-          Height = 22
+          Width = 206
+          Height = 16
           Caption = #1052#1072#1082#1089#1080#1084#1072#1083#1100#1085#1086#1077' '#1091#1089#1080#1083#1077#1085#1080#1077' '#1072#1085#1090#1077#1085#1085#1099':'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -2204,7 +2201,7 @@ object fCalculation: TfCalculation
         object Label51: TLabel
           Left = 16
           Top = 86
-          Width = 81
+          Width = 80
           Height = 16
           Caption = #1058#1077#1084#1087#1077#1088#1072#1090#1091#1088#1072':'
           Font.Charset = DEFAULT_CHARSET
@@ -2217,7 +2214,7 @@ object fCalculation: TfCalculation
         object Label52: TLabel
           Left = 16
           Top = 113
-          Width = 104
+          Width = 103
           Height = 16
           Caption = #1044#1086#1073#1088#1086#1090#1085#1086#1089#1090#1100' G/T:'
           Font.Charset = DEFAULT_CHARSET
