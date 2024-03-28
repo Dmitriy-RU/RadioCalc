@@ -90,7 +90,7 @@ procedure TFResultForm.Button2Click(Sender: TObject);
 var
   Formula :string;
   Id: integer;
-  f, Gmax, D2L, L2d, fm, fr, G1: real;
+  f, Gmax, D2L, L2d, fm, fr, G1: double;
 begin
 if (StringGrid1.Row<>StringGrid1.RowCount-1)and (StringGrid1.Col<>StringGrid1.ColCount-1)
   then

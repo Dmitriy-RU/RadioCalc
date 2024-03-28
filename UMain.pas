@@ -36,19 +36,19 @@ type
     Hlp: TMenuItem;
     STButton1: TSTButton;
     function  FieldsCheck():boolean;
-    function  AnglCalc(i: integer):real;
+    function  AnglCalc(i: integer):double;
     procedure RBElClick(Sender: TObject);
     procedure RBGeoClick(Sender: TObject);
-    function  Ap_7 (i, j : integer; f, Gmax : real):real;
-    function  Ap_8 (i, j : integer; f, Gmax : real):real;
-    function  REC_S465 (i, j : integer; f, Gmax : real):real;
-    function  REC_S580 (i, j : integer; f, Gmax : real):real;
-    function  f29_25logf (i, j : integer; f, Gmax : real):real;
-    function  f32_25logf (i, j : integer; f, Gmax : real):real;
-    function  REC_S731 (i, j : integer; f, Gmax : real):real;
-    function  REC_BO1213co (i, j : integer; f, Gmax : real):real;
-    function  REC_BO1213cross (i, j : integer; f, Gmax : real):real;
-    function  REC_VSAT (i, j : integer; f, Gmax : real):real;
+    function  Ap_7 (i, j : integer; f, Gmax : double):double;
+    function  Ap_8 (i, j : integer; f, Gmax : double):double;
+    function  REC_S465 (i, j : integer; f, Gmax : double):double;
+    function  REC_S580 (i, j : integer; f, Gmax : double):double;
+    function  f29_25logf (i, j : integer; f, Gmax : double):double;
+    function  f32_25logf (i, j : integer; f, Gmax : double):double;
+    function  REC_S731 (i, j : integer; f, Gmax : double):double;
+    function  REC_BO1213co (i, j : integer; f, Gmax : double):double;
+    function  REC_BO1213cross (i, j : integer; f, Gmax : double):double;
+    function  REC_VSAT (i, j : integer; f, Gmax : double):double;
     procedure Button1Click(Sender: TObject);
     procedure RadioGroupEathStationClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
@@ -159,14 +159,14 @@ end;
 //----------------------------------------------------------------------
 //----------------------------------------------------------------------
 
-function TfOffaxis.AnglCalc(i: integer):real;
+function TfOffaxis.AnglCalc(i: integer):double;
 const
   Re=6348;//радиус земли
   Ro=42035;//радиус орбиты (Re+35687)
   GrToRad=180/pi;
 var
-  f, a1, a2: real;
-  x_e_st, x1, x2, y_e_st, y1, y2, z_e_st, z1, z2: real; //координаты
+  f, a1, a2: double;
+  x_e_st, x1, x2, y_e_st, y1, y2, z_e_st, z1, z2: double; //координаты
 
 begin
   if  RadioGroupEathStation.ItemIndex=0 then
@@ -328,9 +328,9 @@ end;
 //----------------------------------------------------------------------
 //----------------------------------------------------------------------
 
-function TfOffaxis.Ap_7 (i, j : integer; f, Gmax : real):real;
+function TfOffaxis.Ap_7 (i, j : integer; f, Gmax : double):double;
 var
-  D2L, L2D, LogD2L, G1, fm, fr : real; //for Ap & REC
+  D2L, L2D, LogD2L, G1, fm, fr : double; //for Ap & REC
 
 begin
           D2L:=power(10,(Gmax-7.7)/20);
@@ -363,9 +363,9 @@ end;
 //----------------------------------------------------------------------
 //----------------------------------------------------------------------
 
-function TfOffaxis.Ap_8 (i, j : integer; f, Gmax : real):real;
+function TfOffaxis.Ap_8 (i, j : integer; f, Gmax : double):double;
 var
-  D2L, L2D, LogD2L, G1, fm, fr : real; //for Ap & REC
+  D2L, L2D, LogD2L, G1, fm, fr : double; //for Ap & REC
 
 begin
           D2L:=power(10,(Gmax-7.7)/20);
@@ -405,9 +405,9 @@ end;
 //----------------------------------------------------------------------
 //----------------------------------------------------------------------
 
-function TfOffaxis.REC_S465 (i, j : integer; f, Gmax : real):real;
+function TfOffaxis.REC_S465 (i, j : integer; f, Gmax : double):double;
 var
-  D2L, L2D, LogD2L, G1, fm, fr : real; //for Ap & REC
+  D2L, L2D, LogD2L, G1, fm, fr : double; //for Ap & REC
 
 begin
       if DateOfCoord.ItemIndex=0 then
@@ -482,9 +482,9 @@ end;
 //----------------------------------------------------------------------
 //----------------------------------------------------------------------
 
-function TfOffaxis.REC_S580 (i, j : integer; f, Gmax : real):real;
+function TfOffaxis.REC_S580 (i, j : integer; f, Gmax : double):double;
 var
-  D2L, L2D, LogD2L, G1, fm, fr : real; //for Ap & REC
+  D2L, L2D, LogD2L, G1, fm, fr : double; //for Ap & REC
 
 begin
           D2L:=power(10,(Gmax-7.7)/20);
@@ -529,9 +529,9 @@ end;
 //----------------------------------------------------------------------
 //----------------------------------------------------------------------
 
-function TfOffaxis.f29_25logf (i, j : integer; f, Gmax : real):real;
+function TfOffaxis.f29_25logf (i, j : integer; f, Gmax : double):double;
 var
-  D2L, L2D, LogD2L, G1, fm, fr : real; //for Ap & REC
+  D2L, L2D, LogD2L, G1, fm, fr : double; //for Ap & REC
 
 begin
 /////fm if -10
@@ -552,9 +552,9 @@ end;
 //----------------------------------------------------------------------
 //----------------------------------------------------------------------
 
-function TfOffaxis.f32_25logf (i, j : integer; f, Gmax : real):real;
+function TfOffaxis.f32_25logf (i, j : integer; f, Gmax : double):double;
 var
-  D2L, L2D, LogD2L, G1, fm, fr : real; //for Ap & REC
+  D2L, L2D, LogD2L, G1, fm, fr : double; //for Ap & REC
 
 begin
 //fm f -10
@@ -575,9 +575,9 @@ end;
 //----------------------------------------------------------------------
 //----------------------------------------------------------------------
 
-function TfOffaxis.REC_S731 (i, j : integer; f, Gmax : real):real;
+function TfOffaxis.REC_S731 (i, j : integer; f, Gmax : double):double;
 var
-  D2L, L2D, LogD2L, G1, fm, fr : real; //for Ap & REC
+  D2L, L2D, LogD2L, G1, fm, fr : double; //for Ap & REC
 
 begin
           D2L:=power(10,(Gmax-7.7)/20);
@@ -603,9 +603,9 @@ end;
 //----------------------------------------------------------------------
 //----------------------------------------------------------------------
 
-function TfOffaxis.REC_BO1213co (i, j : integer; f, Gmax : real):real;
+function TfOffaxis.REC_BO1213co (i, j : integer; f, Gmax : double):double;
 var
-  D2L, L2D, LogD2L, G1, fm, fr : real; //for Ap & REC
+  D2L, L2D, LogD2L, G1, fm, fr : double; //for Ap & REC
 
 begin
           D2L:=power(10,(Gmax-7.7)/20);   //sqrt(power(10,gmax/10)/0.65)/pi;
@@ -629,9 +629,9 @@ end;
 //----------------------------------------------------------------------
 //----------------------------------------------------------------------
 
-function TfOffaxis.REC_BO1213cross (i, j : integer; f, Gmax : real):real;
+function TfOffaxis.REC_BO1213cross (i, j : integer; f, Gmax : double):double;
 var
-  D2L, L2D, LogD2L, G1, fm, fr : real; //for Ap & REC
+  D2L, L2D, LogD2L, G1, fm, fr : double; //for Ap & REC
 
 begin
           D2L:=power(10,(Gmax-7.7)/20);         //D2L:=sqrt(power(10,gmax/10)/0.65)/pi;
@@ -659,11 +659,11 @@ end;
 //----------------------------------------------------------------------
 //----------------------------------------------------------------------
 
-function TfOffaxis.REC_VSAT(i, j : integer; f, Gmax : real):real;
+function TfOffaxis.REC_VSAT(i, j : integer; f, Gmax : double):double;
 const
-n : real = 0.65;
+n : double = 0.65;
 var
-  D2L, L2D, logf, G1, f03, f20, fsxp : real; //for Ap & REC
+  D2L, L2D, logf, G1, f03, f20, fsxp : double; //for Ap & REC
 begin
   logf:=log10(f);
   D2L:=sqrt(power(10,Gmax/10)/(n*pi*pi));
@@ -710,7 +710,7 @@ label cancel;
 
 var
   ColElev, ColGmax: integer;
-  f, Gmax, D2L, L2D, LogD2L, G1, fm, fr, Gf : real; //for Ap & REC
+  f, Gmax, D2L, L2D, LogD2L, G1, fm, fr, Gf : double; //for Ap & REC
   i, j : integer;
   //другая точка
 
