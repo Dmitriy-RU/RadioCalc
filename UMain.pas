@@ -499,7 +499,7 @@ begin
             //result:=Gmax-2.5*power(10,-3)*power(D2L*f,2);
           if (f>=fm) and (f<=20) then
             result:=29-25*log10(f);
-          if (f>20) and (f<=26.3001) then
+          if (f>20) and (f<=26.3) then
             result:=-3.5;
           //if DateOfCoord.ItemIndex=0 then
           //begin
@@ -591,9 +591,9 @@ begin
 //            result:=Gmax-2.5*power(10,-3)*power(D2L*f,2);
           if (f>=fr) and (f<=7) then
             result:=23-20*log10(f);
-          if (f>7) and (f<=26.30001) then
+          if (f>7) and (f<=26.3) then
             result:=20.2-16.7*log10(f);
-          if (f>26.30001) and (f<=48) then
+          if (f>26.3) and (f<=48) then
             result:=32-25*log10(f);
           if (f>48) and (f<=180) then
             result:=-10;
