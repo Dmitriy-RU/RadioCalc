@@ -770,8 +770,7 @@ end;
 
 procedure TfCalculation.Help1Click(Sender: TObject);
 begin
-    Application.HelpFile:=ExtractFilePath(Application.ExeName)+SHelpFile;
-    Application.HelpJump('');
+    Application.HelpSystem.ShowContextHelp(2, ExtractFilePath(Application.ExeName)+SHelpFile);
 end;
 
 procedure TfCalculation.cbGRelPatternChange(Sender: TObject);

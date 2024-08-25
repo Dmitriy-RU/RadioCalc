@@ -3,6 +3,7 @@ unit UResult;
 interface
 
 uses
+    Vcl.HtmlHelpViewer,
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, Grids, Buttons, StdCtrls, ComObj, Math, Menus, STButton;
 
@@ -378,13 +379,15 @@ procedure TFResultForm.Button1Click(Sender: TObject);
 var
   id: integer;
   TekDir: string;
+ // hlp: THTMLHelpViewer;
 begin
   id:=Umain.fOffAxis.CbDNA.ItemIndex;
   TekDir:=ExtractFilePath(Paramstr(0));
   case id of
   //Ap.7
   0..8: begin
-  Application.HelpSystem.ShowContextHelp(id+2,TekDir+'VneOsEmm.hlp');
+  Application.HelpSystem.ShowContextHelp(id+2,TekDir+'VneOsEmm.chm');
+
      end;//0
 else
   begin
@@ -401,12 +404,7 @@ end;
 //----------------------------------------------------------------------
 
 procedure TFResultForm.FormCreate(Sender: TObject);
-Var
-  TekDir: string;
 begin
-//  TekDir:=ExtractFilePath(Paramstr(0));
-//  Application.HelpFile:=TekDir+'VneOsEmm.hlp';
-
 end;
 
 //----------------------------------------------------------------------

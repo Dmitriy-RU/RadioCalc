@@ -165,8 +165,7 @@ end;
 
 procedure TfCalculator.N1Click(Sender: TObject);
 begin
-    Application.HelpFile:=ExtractFilePath(Application.ExeName)+SHelpFile;
-    Application.HelpJump('');
+    Application.HelpSystem.ShowContextHelp(2, ExtractFilePath(Application.ExeName)+SHelpFile);
 end;
 
 procedure TfCalculator.STButton1MouseEnter(Sender: TObject);

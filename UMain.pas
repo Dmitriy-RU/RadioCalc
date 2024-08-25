@@ -51,7 +51,6 @@ type
     function  REC_VSAT (i, j : integer; f, Gmax : double):double;
     procedure Button1Click(Sender: TObject);
     procedure RadioGroupEathStationClick(Sender: TObject);
-    procedure FormCreate(Sender: TObject);
     procedure CbDNAChange(Sender: TObject);
     procedure HlpClick(Sender: TObject);
     procedure Exit1Click(Sender: TObject);
@@ -1092,19 +1091,6 @@ end;
 //----------------------------------------------------------------------
 //----------------------------------------------------------------------
 
-procedure TfOffaxis.FormCreate(Sender: TObject);
-var
-  TekDir: string;
-begin
-//  Tekdir:=ExtractFilePath(Paramstr(0));
-//  Application.HelpFile:=TekDir+'VneOsEmm.hlp';
-//  Application.HelpSystem.ShowContextHelp(1,TekDir+'Help\VneOsEmm.hlp');
-
-end;
-
-
-
-
 procedure TfOffaxis.CbDNAChange(Sender: TObject);
 begin
 if (cbDNA.ItemIndex=7) then
@@ -1121,8 +1107,7 @@ end;
 
 procedure TfOffaxis.HlpClick(Sender: TObject);
 begin
-    Application.HelpFile:=ExtractFilePath(Application.ExeName)+SHelpFile;
-    Application.HelpJump('');
+    Application.HelpSystem.ShowContextHelp(2, ExtractFilePath(Application.ExeName)+SHelpFile);
 end;
 
 procedure TfOffaxis.Exit1Click(Sender: TObject);

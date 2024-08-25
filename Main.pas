@@ -77,6 +77,11 @@ begin
     fOffAxis.ShowModal;
 end;
 
+procedure TfMain.FormCreate(Sender: TObject);
+begin
+    Application.HelpFile:=ExtractFilePath(Application.ExeName)+SHelpFile;
+end;
+
 procedure TfMain.btnArt22Click(Sender: TObject);
 begin
     fArticle22.ShowModal;    
@@ -114,13 +119,7 @@ end;
 
 procedure TfMain.N3Click(Sender: TObject);
 begin
-    Application.HelpFile:=ExtractFilePath(Application.ExeName)+SHelpFile;
-    Application.HelpJump('');
-end;
-
-procedure TfMain.FormCreate(Sender: TObject);
-begin
-    Application.HelpFile:=ExtractFilePath(Application.ExeName)+SHelpFile;
+    Application.HelpSystem.ShowContextHelp(2, ExtractFilePath(Application.ExeName)+SHelpFile);
 end;
 
 end.

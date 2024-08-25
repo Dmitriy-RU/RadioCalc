@@ -61,7 +61,7 @@ resourcestring
     SRec524_9Unknown            =   'Для данного значения угла в Рекомендации 524-9 РР пределы ЭИИМ не определены.';
     SArticle22Unknown           =   'Для данного значения угла в Статье 22 РР пределы ЭИИМ не определены.';
 //
-    SHelpFile                   =   'RadioCalculations.hlp';
+    SHelpFile                   =   'RadioCalculations.chm';
 
 
 implementation

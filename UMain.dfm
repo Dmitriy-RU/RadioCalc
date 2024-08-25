@@ -14,10 +14,7 @@ object fOffaxis: TfOffaxis
   Font.Style = []
   KeyPreview = True
   Menu = MainMenu1
-  OldCreateOrder = False
   Position = poScreenCenter
-  OnCreate = FormCreate
-  PixelsPerInch = 96
   TextHeight = 20
   object GrpBoxSt: TGroupBox
     Left = 8
@@ -177,7 +174,7 @@ object fOffaxis: TfOffaxis
     object Label4: TLabel
       Left = 80
       Top = 120
-      Width = 149
+      Width = 148
       Height = 16
       Caption = #1055#1040#1056#1040#1052#1045#1058#1056#1067' '#1057#1058#1040#1053#1062#1048#1048
       Font.Charset = DEFAULT_CHARSET
@@ -190,8 +187,8 @@ object fOffaxis: TfOffaxis
     object Label5: TLabel
       Left = 8
       Top = 136
-      Width = 129
-      Height = 41
+      Width = 124
+      Height = 32
       Caption = #1052#1072#1082#1089#1080#1084#1072#1083#1100#1085#1086#1077' '#1091#1089#1080#1083#1077#1085#1080#1077' Gmax ('#1076#1041')'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
@@ -280,7 +277,6 @@ object fOffaxis: TfOffaxis
       Font.Height = -13
       Font.Name = 'Arial'
       Font.Style = []
-      ItemHeight = 16
       ItemIndex = 0
       ParentFont = False
       TabOrder = 4
