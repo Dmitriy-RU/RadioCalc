@@ -16,7 +16,12 @@ uses
   AzimuthElevationAngle in 'AzimuthElevationAngle.pas' {fAzimuthElevationAngle},
   Article21 in 'Article21.pas' {fArticle21},
   Rec524_9 in 'Rec524_9.pas' {fRec524_9},
-  STButton in 'STButton.pas';
+  STButton in 'STButton.pas',
+  AntennaPatternsCollection in '..\EmcTools\AntennaPatternsCollection.pas',
+  MainMath in '..\..\units\MainMath.pas',
+  VirtualKeys in '..\..\units\VirtualKeys.pas',
+  uAntennaPatternEdit in '..\EmcTools\uAntennaPatternEdit.pas' {AntennaPatternEdit},
+  AntennaPatterns in '..\EmcTools\AntennaPatterns.pas';
 
 {$R *.res}
 
@@ -35,5 +40,6 @@ begin
   Application.CreateForm(TfAzimuthElevationAngle, fAzimuthElevationAngle);
   Application.CreateForm(TfArticle21, fArticle21);
   Application.CreateForm(TfRec524_9, fRec524_9);
+  Application.CreateForm(TAntennaPatternEdit, AntennaPatternEdit);
   Application.Run;
 end.

@@ -4,6 +4,7 @@ interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  uAntennaPatternEdit,
   Dialogs, StdCtrls, Buttons, Menus, ExtCtrls, ImgList, STButton, RxCombos,
   Mask, RXSpin,Math;
 
@@ -46,6 +47,8 @@ type
     Label6: TLabel;
     Label7: TLabel;
     Label1: TLabel;
+    BitBtn8: TBitBtn;
+    Label8: TLabel;
     procedure btnOffAxisGainClick(Sender: TObject);
     procedure btnArt22Click(Sender: TObject);
     procedure btnCalculatorClick(Sender: TObject);
@@ -56,6 +59,7 @@ type
     procedure N2Click(Sender: TObject);
     procedure N3Click(Sender: TObject);
     procedure FormCreate(Sender: TObject);
+    procedure BitBtn8Click(Sender: TObject);
   private
     { Private declarations }
   public
@@ -90,6 +94,11 @@ end;
 procedure TfMain.btnCalculatorClick(Sender: TObject);
 begin
     fCalculator.ShowModal;
+end;
+
+procedure TfMain.BitBtn8Click(Sender: TObject);
+begin
+    AntennaPatternEdit.ShowModal;
 end;
 
 procedure TfMain.btnArcOfVisiblityClick(Sender: TObject);
