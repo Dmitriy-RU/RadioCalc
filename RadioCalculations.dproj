@@ -154,6 +154,13 @@
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\EmcTools\AntennaPatterns.pas"/>
+        <DCCReference Include="..\..\forms\AboutForm.pas">
+            <Form>fAboutBox</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="GlobalApplicationId.pas"/>
+        <DCCReference Include="..\..\units\LicenseClasses.pas"/>
+        <DCCReference Include="..\..\units\HWID.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

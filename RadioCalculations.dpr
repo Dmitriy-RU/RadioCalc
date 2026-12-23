@@ -21,7 +21,11 @@ uses
   MainMath in '..\..\units\MainMath.pas',
   VirtualKeys in '..\..\units\VirtualKeys.pas',
   uAntennaPatternEdit in '..\EmcTools\uAntennaPatternEdit.pas' {AntennaPatternEdit},
-  AntennaPatterns in '..\EmcTools\AntennaPatterns.pas';
+  AntennaPatterns in '..\EmcTools\AntennaPatterns.pas',
+  AboutForm in '..\..\forms\AboutForm.pas' {fAboutBox},
+  GlobalApplicationId in 'GlobalApplicationId.pas',
+  LicenseClasses in '..\..\units\LicenseClasses.pas',
+  HWID in '..\..\units\HWID.pas';
 
 {$R *.res}
 
@@ -41,5 +45,6 @@ begin
   Application.CreateForm(TfArticle21, fArticle21);
   Application.CreateForm(TfRec524_9, fRec524_9);
   Application.CreateForm(TAntennaPatternEdit, AntennaPatternEdit);
+  Application.CreateForm(TfAboutBox, fAboutBox);
   Application.Run;
 end.

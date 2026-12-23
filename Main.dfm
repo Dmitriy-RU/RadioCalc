@@ -314,6 +314,7 @@ object fMain: TfMain
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
+    Visible = False
     WordWrap = True
   end
   object StaticText1: TSTButton
@@ -2929,6 +2930,7 @@ object fMain: TfMain
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000}
     TabOrder = 22
+    Visible = False
     OnClick = BitBtn8Click
   end
   object MainMenu1: TMainMenu
@@ -2979,7 +2981,15 @@ object fMain: TfMain
     end
     object N3: TMenuItem
       Caption = '&'#1055#1086#1084#1086#1097#1100
-      OnClick = N3Click
+      object N4: TMenuItem
+        Caption = #1056#1082#1086#1074#1086#1076#1089#1090#1074#1086' '#1087#1086' '#1088#1072#1073#1086#1090#1077' '#1089' '#1087#1088#1086#1075#1088#1072#1084#1084#1086#1081'...'
+        ShortCut = 16496
+        OnClick = N4Click
+      end
+      object N5: TMenuItem
+        Caption = #1054' '#1087#1088#1086#1075#1088#1072#1084#1084#1077'...'
+        OnClick = N5Click
+      end
     end
   end
 end

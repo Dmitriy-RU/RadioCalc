@@ -1,11 +1,6 @@
-*.dproj.local
-*.identcache
-*.stat
 *.dsk
+*.local
+*.identcache
 *.res
-/Win32/
-/Win64/ 
-/REPO/
-/Help_Kazsat_34/
-*.exe
-*.GID
+*.dsv
+*.skincfg

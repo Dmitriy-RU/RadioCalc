@@ -6,6 +6,7 @@ uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   uAntennaPatternEdit,
   Dialogs, StdCtrls, Buttons, Menus, ExtCtrls, ImgList, STButton, RxCombos,
+  AboutForm,
   Mask, RXSpin,Math;
 
 type
@@ -49,6 +50,8 @@ type
     Label1: TLabel;
     BitBtn8: TBitBtn;
     Label8: TLabel;
+    N4: TMenuItem;
+    N5: TMenuItem;
     procedure btnOffAxisGainClick(Sender: TObject);
     procedure btnArt22Click(Sender: TObject);
     procedure btnCalculatorClick(Sender: TObject);
@@ -57,9 +60,10 @@ type
     procedure btnAzimuthElevAngleClick(Sender: TObject);
     procedure BitBtn1Click(Sender: TObject);
     procedure N2Click(Sender: TObject);
-    procedure N3Click(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure BitBtn8Click(Sender: TObject);
+    procedure N4Click(Sender: TObject);
+    procedure N5Click(Sender: TObject);
   private
     { Private declarations }
   public
@@ -98,7 +102,7 @@ end;
 
 procedure TfMain.BitBtn8Click(Sender: TObject);
 begin
-    AntennaPatternEdit.ShowModal;
+//    AntennaPatternEdit.ShowModal;
 end;
 
 procedure TfMain.btnArcOfVisiblityClick(Sender: TObject);
@@ -126,9 +130,14 @@ begin
     Close();
 end;
 
-procedure TfMain.N3Click(Sender: TObject);
+procedure TfMain.N4Click(Sender: TObject);
 begin
-    Application.HelpSystem.ShowContextHelp(2, ExtractFilePath(Application.ExeName)+SHelpFile);
+	Application.HelpSystem.ShowContextHelp(2, ExtractFilePath(Application.ExeName)+SHelpFile);
+end;
+
+procedure TfMain.N5Click(Sender: TObject);
+begin
+	fAboutBox.ShowModal;
 end;
 
 end.
